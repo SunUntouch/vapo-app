@@ -11,6 +11,7 @@ JDK 17 or newer and the Android SDK (`ANDROID_HOME` or `local.properties`) are n
 - Full check: `./gradlew detektAll :shared:desktopTest :androidApp:assembleDebug :androidApp:lintDebug :androidApp:checkReleasePermissions :desktopApp:jvmTest`,
   then `./gradlew :shared:uiSmokeTest` (all pages in edge states, takes minutes)
 - One test class: `./gradlew :shared:desktopTest --tests "*SafetyLimitsTest"`
+- After a change of dependencies: `./gradlew dependencyLists`, then `sh tools/scan-dependencies.sh` (needs `osv-scanner`)
 - Bluetooth helper for Windows (C#, .NET 10 SDK): `dotnet test VapoBleHelper.slnx -m:1` in `desktopApp/ble-helper`
 
 detekt and lint stay at zero findings, there are no baseline files. Use `detektAll`, plain `detekt` misses rules.
