@@ -508,6 +508,20 @@ folder) runs the controller with simulated devices and lists everything it does 
 New findings from `ble_dump.py` or the raw Bluetooth data (History → Log → ⋮) are best turned
 into a test case right away.
 
+### Files of released versions
+
+`shared/src/desktopTest/resources/formats/<version>` holds files exactly as that release wrote them: the data folder, backups,
+shared workflows and an interrupted restore, with invented data. (`window.json` of the PC app is in the same folder of
+`desktopApp/src/jvmTest/resources`.) `FrozenFormatTest` reads them with the current code and compares every value.
+
+- These files are never changed. If the test is red, the code no longer reads what users have stored: fix the code, or migrate
+  the value on purpose and change what the test expects.
+- A new field with a default needs nothing here. A release that stores something new or in another way gets a folder of its own,
+  written by the code of that release; the [README](../shared/src/desktopTest/resources/formats/README.md) there says how.
+  The older folders stay.
+- `BrokenImportTest` and `RandomAnswersTest` feed damaged files and random Bluetooth answers with fixed seeds. A failure names
+  the round or the bytes to repeat it.
+
 ### Test coverage
 
 ```powershell
