@@ -43,11 +43,11 @@ import kotlin.math.roundToInt
 import sunny.app.sb.vapo.app.FoundDevice
 import sunny.app.sb.vapo.app.SignalLevel
 import sunny.app.sb.vapo.app.VapoController
-import sunny.app.sb.vapo.app.offsetOf
 import sunny.app.sb.vapo.ble.ConnectionState
 import sunny.app.sb.vapo.device.DeviceModel
 import sunny.app.sb.vapo.device.Vaporizer
 import sunny.app.sb.vapo.device.VaporizerState
+import sunny.app.sb.vapo.device.offsetOf
 import sunny.app.sb.vapo.i18n.De
 import sunny.app.sb.vapo.i18n.Strings
 import sunny.app.sb.vapo.i18n.dateParts

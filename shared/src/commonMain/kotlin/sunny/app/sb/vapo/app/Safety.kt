@@ -1,7 +1,6 @@
 package sunny.app.sb.vapo.app
 
 import kotlin.math.abs
-import kotlin.math.floor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -31,6 +30,8 @@ import sunny.app.sb.vapo.device.OwedOff
 import sunny.app.sb.vapo.device.SwitchPart
 import sunny.app.sb.vapo.device.Vaporizer
 import sunny.app.sb.vapo.device.VaporizerState
+import sunny.app.sb.vapo.device.effectiveTarget
+import sunny.app.sb.vapo.device.limitedTarget
 import sunny.app.sb.vapo.device.switchOffIn
 import sunny.app.sb.vapo.i18n.TempUnit
 import sunny.app.sb.vapo.storage.FieldByField
@@ -125,33 +126,6 @@ sealed interface SafetyEvent {
     /** Someone operated the device (or chose "keep heating"): an open warning is void. */
     data object Cleared : SafetyEvent
 }
-
-/**
- * The temperature the device actually heats to: the (base) target, plus the offsets of the Venty's
- * boost modes (see [offsetOf]). This is what the real Venty shows and reports as its target.
- */
-fun VaporizerState.effectiveTarget(): Double? {
-    val target = targetTemp ?: return null
-    return target + offsetOf(heatMode)
-}
-
-/**
- * How far the Venty heats above the target in [mode], in °C (0 outside the boost modes). Superboost
- * adds both offsets: measured on the real device with boost +12 and superboost +5, target 180 °C
- * gave 197 °C (inbox/vapo-app#97, 19.12.2026). An unknown offset counts as 0.
- */
-fun VaporizerState.offsetOf(mode: HeatMode): Int = when (mode) {
-    HeatMode.Boost -> boostOffset ?: 0
-    HeatMode.SuperBoost -> (boostOffset ?: 0) + (superBoostOffset ?: 0)
-    else -> 0
-}
-
-/**
- * The highest target that keeps the device at or below [limit] in [state]'s heat mode (whole
- * degrees, never below the device minimum [lowest]).
- */
-fun limitedTarget(state: VaporizerState, limit: Double, lowest: Double): Double =
-    floor(limit - state.offsetOf(state.heatMode)).coerceAtLeast(lowest)
 
 /**
  * Runtime part of the safety limits:

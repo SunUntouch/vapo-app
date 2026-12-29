@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.platform.LocalDensity
+import sunny.app.sb.vapo.device.offsetOf
 import sunny.app.sb.vapo.ui.theme.Spacing
 import androidx.compose.ui.unit.Dp
 import sunny.app.sb.vapo.settings.withScreenOn
@@ -53,7 +54,6 @@ import kotlinx.coroutines.launch
 import sunny.app.sb.vapo.settings.ControlTab
 import kotlin.math.roundToInt
 import sunny.app.sb.vapo.app.VapoController
-import sunny.app.sb.vapo.app.offsetOf
 import sunny.app.sb.vapo.ble.ConnectionState
 import sunny.app.sb.vapo.device.Capability
 import sunny.app.sb.vapo.device.DeviceInfo
@@ -99,7 +99,7 @@ fun DeviceScreen(
     /** Starts a voice command; null = voice control off or not available. */
     onVoice: (() -> Unit)? = null,
     /** Temperature course of the running session; null = no history on this platform. */
-    history: sunny.app.sb.vapo.history.SessionRecorder? = null,
+    history: sunny.app.sb.vapo.app.SessionRecorder? = null,
     onOpenHistory: () -> Unit = {},
     /** Opens the app settings page (⚙ in the head; the slider icon opens the device sheet). */
     onOpenAppSettings: () -> Unit = {},

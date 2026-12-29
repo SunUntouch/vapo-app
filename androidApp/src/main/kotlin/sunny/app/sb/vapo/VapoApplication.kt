@@ -176,7 +176,7 @@ class VapoApplication : Application() {
 
     /** Records the session of the connected device, with its own name. */
     val sessionRecorder by lazy {
-        sunny.app.sb.vapo.history.SessionRecorder(controller, sessions, appScope, label = { d ->
+        sunny.app.sb.vapo.app.SessionRecorder(controller, sessions, appScope, label = { d ->
             settings.settings.value.deviceLabel(d.address, d.model, stringsFor(settings.settings.value.language))
         })
     }

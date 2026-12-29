@@ -42,7 +42,7 @@ import sunny.app.sb.vapo.systemLog
  * when the app starts, when it goes to the background and when a session has ended or a stored one was changed. The data
  * only changes while the app or its service runs, so these moments catch every change. Each run writes
  * only when the content differs from today's file ([AutoBackup.run]). The session being recorded is no such change
- * ([sunny.app.sb.vapo.history.SessionRecorder.finished]); if the app is killed meanwhile, the next start backs it up.
+ * ([sunny.app.sb.vapo.app.SessionRecorder.finished]); if the app is killed meanwhile, the next start backs it up.
  *
  * A failure is stored in the settings (shown on the backup page) and reported once as a message,
  * not again until a run worked: no flood of messages while e.g. the folder is gone.

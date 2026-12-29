@@ -13,6 +13,7 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 import sunny.app.sb.vapo.app.BackupWork
 import sunny.app.sb.vapo.app.FoundDevice
+import sunny.app.sb.vapo.app.SessionRecorder
 import sunny.app.sb.vapo.app.VapoController
 import sunny.app.sb.vapo.ble.BleAdvertisement
 import sunny.app.sb.vapo.ble.BleConnection
@@ -20,7 +21,6 @@ import sunny.app.sb.vapo.ble.BleException
 import sunny.app.sb.vapo.ble.BlePlatform
 import sunny.app.sb.vapo.ble.BleScanner
 import sunny.app.sb.vapo.device.DeviceModel
-import sunny.app.sb.vapo.history.SessionRecorder
 import sunny.app.sb.vapo.history.SessionRepository
 import sunny.app.sb.vapo.i18n.AppLanguage
 import sunny.app.sb.vapo.i18n.Strings

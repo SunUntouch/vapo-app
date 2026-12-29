@@ -16,7 +16,6 @@ import sunny.app.sb.vapo.ble.BleConnection
 import sunny.app.sb.vapo.ble.BlePlatform
 import sunny.app.sb.vapo.ble.BleScanner
 import sunny.app.sb.vapo.ble.ConnectionState
-import sunny.app.sb.vapo.history.SessionRecorder
 import sunny.app.sb.vapo.history.SessionRepository
 import sunny.app.sb.vapo.i18n.TempUnit
 import sunny.app.sb.vapo.settings.AppSettings

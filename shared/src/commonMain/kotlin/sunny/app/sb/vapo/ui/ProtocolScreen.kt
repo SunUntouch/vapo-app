@@ -31,11 +31,11 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import sunny.app.sb.vapo.app.SessionRecorder
 import sunny.app.sb.vapo.history.DayKey
 import sunny.app.sb.vapo.history.ProtocolFilter
 import sunny.app.sb.vapo.history.ProtocolLine
 import sunny.app.sb.vapo.history.Session
-import sunny.app.sb.vapo.history.SessionRecorder
 import sunny.app.sb.vapo.history.SessionRepository
 import sunny.app.sb.vapo.history.byDay
 import sunny.app.sb.vapo.history.isProblem

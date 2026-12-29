@@ -20,8 +20,6 @@ import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
-import sunny.app.sb.vapo.app.limitedTarget
-import sunny.app.sb.vapo.app.offsetOf
 import sunny.app.sb.vapo.ble.BleConnection
 import sunny.app.sb.vapo.ble.ConnectionState
 import sunny.app.sb.vapo.protocol.VentyProtocol as P
@@ -44,7 +42,7 @@ private const val SETTINGS_REFRESH_DELAY_MS = 150L
  * Target model (measured on the real Venty, inbox/vapo-app#97): the app writes the *base* target,
  * the device reports the *effective* one (base + boost offset in boost, base + boost + superboost
  * offset in superboost). [VaporizerState.targetTemp] is the base target, like on the dial; the
- * effective one is `sunny.app.sb.vapo.app.effectiveTarget`.
+ * effective one is [effectiveTarget].
  *
  * @param oweHeaterOff called when a mode switch has to take back a switch-on (see [setHeatMode]); it has to call
  *   [setHeater] with false until the device reports off ([OwedOff]). Null = one plain "off" write instead.

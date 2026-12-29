@@ -154,7 +154,7 @@ data class SessionEvent(
 }
 
 /**
- * Collects run log events from the controller and the workflow runner until the [SessionRecorder]
+ * Collects run log events from the controller and the workflow runner until the `SessionRecorder`
  * takes them into the open session ([drain]). Thread-safe: events come from BLE callbacks and
  * coroutines alike.
  *

@@ -16,7 +16,6 @@ import sunny.app.sb.vapo.app.FoundDevice
 import sunny.app.sb.vapo.app.HoseSettings
 import sunny.app.sb.vapo.app.SafetySettings
 import sunny.app.sb.vapo.app.VapoController
-import sunny.app.sb.vapo.app.effectiveTarget
 import sunny.app.sb.vapo.ble.BleAdvertisement
 import sunny.app.sb.vapo.ble.BleConnection
 import sunny.app.sb.vapo.ble.BleException
@@ -27,6 +26,7 @@ import sunny.app.sb.vapo.ble.ConnectionState
 import sunny.app.sb.vapo.device.DeviceModel
 import sunny.app.sb.vapo.device.HeatMode
 import sunny.app.sb.vapo.device.Vaporizer
+import sunny.app.sb.vapo.device.effectiveTarget
 import sunny.app.sb.vapo.protocol.u16le
 import sunny.app.sb.vapo.protocol.u8
 import sunny.app.sb.vapo.sim.DemoBlePlatform

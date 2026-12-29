@@ -20,6 +20,7 @@ import sunny.app.sb.vapo.app.BackupSource
 import sunny.app.sb.vapo.app.BackupWork
 import sunny.app.sb.vapo.app.FoundDevice
 import sunny.app.sb.vapo.app.HistorySync
+import sunny.app.sb.vapo.app.SessionRecorder
 import sunny.app.sb.vapo.app.VapoController
 import sunny.app.sb.vapo.app.timedWork
 import sunny.app.sb.vapo.app.rememberDevices
@@ -30,7 +31,6 @@ import sunny.app.sb.vapo.desktop.ble.WindowsBlePlatform
 import sunny.app.sb.vapo.desktop.windows.WindowsSystem
 import sunny.app.sb.vapo.desktop.windows.isWindows
 import sunny.app.sb.vapo.device.SwitchPart
-import sunny.app.sb.vapo.history.SessionRecorder
 import sunny.app.sb.vapo.history.SessionRepository
 import sunny.app.sb.vapo.i18n.APP_NAME
 import sunny.app.sb.vapo.i18n.stringsFor
