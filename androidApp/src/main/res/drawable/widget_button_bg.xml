@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget button: pill, recolored by a tint in code (default color for the preview). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FF3B322D" />
+    <corners android:radius="20dp" />
+</shape>

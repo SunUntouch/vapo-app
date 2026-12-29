@@ -1,0 +1,1 @@
+New device overview: a devices list, a device chip on the control page with a devices sheet, signal strength in words.

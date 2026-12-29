@@ -1,0 +1,1 @@
+Keine Suche mehr nach einer ladbaren Emoji-Schrift beim Start; es gelten die System-Emojis.

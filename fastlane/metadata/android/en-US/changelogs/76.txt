@@ -1,0 +1,1 @@
+License GPL-3.0-or-later, privacy policy and safety note in the About dialog. Android's cloud backup is off for the app; device-to-device transfer still works.

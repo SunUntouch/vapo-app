@@ -1,0 +1,9 @@
+First public version.
+
+* Temperature dial, heater, pump and the Venty's boost modes
+* Workflows: build or record heating, pumping, waiting and repeating
+* Balloons, measured once, with automatic pump stop, hose mode with hit counter
+* History with temperature curves, statistics and cleaning reminders
+* Widgets, tile, notification, voice commands
+* Optional safety limits and automatic backup
+* Demo devices and a guided tour, no hardware needed

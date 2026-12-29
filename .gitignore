@@ -1,0 +1,36 @@
+# Gradle and build output
+.gradle/
+.kotlin/
+build/
+captures/
+
+# Local configuration
+local.properties
+
+# Signing material must never be committed
+*.jks
+*.keystore
+*.p12
+*.pfx
+*keystore.properties
+*signing.properties
+
+# IDE
+.idea/
+*.iml
+
+# Python
+__pycache__/
+*.pyc
+
+*.bak
+
+# Local Claude Code files and environment files (may hold secrets)
+.claude/
+settings.local.json
+.env
+.env.*
+!.env.example
+
+# JVM crash reports (e.g. a test JVM without memory)
+hs_err_pid*.log

@@ -1,0 +1,1 @@
+Neue Geräteübersicht: Geräteliste, Geräte-Chip auf der Steuerseite mit Geräte-Blatt, Signalstärke in Worten.

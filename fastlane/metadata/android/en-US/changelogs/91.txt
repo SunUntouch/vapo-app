@@ -1,0 +1,1 @@
+New app ID (io.github.sununtouch.vapocontrol): the app is installed as a new app next to the old one. Move your data with Back up and restore, then set up widgets and the quick settings tile again.

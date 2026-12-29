@@ -1,0 +1,1 @@
+Widgets, Benachrichtigung und Kachel überarbeitet: Demo-Geräte in der Widget-Auswahl, ehrliche Leerzustände, optionaler Heizfortschritt (Android 16+), ganze Grad, Gerätesymbol in der Statusleiste.

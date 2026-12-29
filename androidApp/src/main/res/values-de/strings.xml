@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_control_name">Vapo Control</string>
+    <string name="widget_control_description">Temperatur, Ziel, Heizung und Pumpe des verbundenen Geräts</string>
+    <string name="widget_favorites_name">Vapo Favoriten</string>
+    <string name="widget_favorites_description">Deine Favoriten-Abläufe starten</string>
+    <string name="widget_preview_favorites">Favoriten</string>
+    <string name="widget_preview_workflow1">Ballon-Treppe</string>
+    <string name="widget_preview_workflow2">Schlauch-Ablauf</string>
+    <string name="tile_heater_name">Vapo Heizung</string>
+</resources>

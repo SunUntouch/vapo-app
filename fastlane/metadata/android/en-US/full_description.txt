@@ -1,0 +1,34 @@
+Vapo Control is an unofficial, fully adjustable Bluetooth LE controller for the Storz & Bickel Volcano Hybrid and Venty vaporizers, as an alternative to the official web app.
+
+<b>Control</b>
+* Target temperature with a round dial, steppers and quick temperatures; heater, pump and the Venty's boost modes
+* One sentence says what the device is doing right now
+
+<b>Workflows</b>
+* Command chains: heat to, pump, wait, fill balloon, repeat, wait for tap, notice
+* Build them in the editor or record them while you use the device
+* Favorites, locks, search; share as a file or QR code
+
+<b>Volcano extras</b>
+* Balloon profiles with an automatic pump stop
+* Hose mode with hit timer, counter and temperature stairs
+
+<b>History</b>
+* Every session with its temperature curve, statistics and a comparison of sessions
+* Notes and ratings, maintenance reminders (e.g. water filter, screens)
+
+<b>Outside the app</b>
+* Control notification, home screen widgets, quick settings tile, app icon shortcuts, voice commands
+* Short notifications that smartwatches pass on
+
+<b>Safety and backup</b>
+* Optional limits: highest target temperature per device, warning and switch-off after long heating without operation
+* Full backup in one file, optionally a daily automatic backup into a folder of your choice
+
+<b>Private</b>
+No internet permission, no account, no tracking, no ads. Your data stays on your phone.
+
+Light and dark design, color palettes or Material You, landscape layout, screen reader support, English and German. Demo devices let you try everything without hardware.
+
+<b>Please note</b>
+This is a private hobby project, not affiliated with Storz & Bickel GmbH. The Bluetooth protocol is reverse-engineered. A vaporizer is a heater: never leave it heating unattended; use the app at your own risk. "Storz & Bickel", "Volcano" and "Venty" are trademarks of Storz & Bickel GmbH and are used only to name the compatible devices.

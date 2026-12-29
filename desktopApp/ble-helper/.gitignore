@@ -1,0 +1,7 @@
+# Build and publish output of the BLE helper
+bin/
+obj/
+publish/
+TestResults/
+*.user
+.vs/

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+  Editable source of the feature graphic (1024 x 500) and the social preview (1280 x 640).
+  render_store_art.py opens it with ?variant=ring|horizon|curve|phone&lang=en|de&height=500|512 and
+  takes the picture; open it by hand in a browser with the same address to see a change at once.
+  The drawing is 1024 units wide, everything is our own: shapes and colors of the app's dial and
+  charts, the font is the Roboto of the manual pictures (SIL OFL, docs/third-party.md).
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: R; font-weight: 400; src: url(../../shared/src/desktopManual/resources/fonts/roboto/Roboto-w400.ttf); }
+  @font-face { font-family: R; font-weight: 500; src: url(../../shared/src/desktopManual/resources/fonts/roboto/Roboto-w500.ttf); }
+  @font-face { font-family: R; font-weight: 700; src: url(../../shared/src/desktopManual/resources/fonts/roboto/Roboto-w700.ttf); }
+  html, body { margin: 0; height: 100%; background: #171615; overflow: hidden; }
+  svg { display: block; width: 100vw; height: 100vh; font-family: R; }
+</style>
+</head>
+<body>
+<script>
+const query = new URLSearchParams(location.search);
+const variant = query.get("variant") || "ring";
+const german = query.get("lang") === "de";
+const W = 1024, H = Number(query.get("height") || 500);
+
+// Dark Ember palette of the app; the glow colors are the vivid ones of ui/Glow.kt
+const C = { bg: "#171615", track: "#35312f", heat: "#ffb79b", glow: "#e2531c", air: "#86dcea", airGlow: "#1597b4", text: "#e8e4e2", muted: "#b9aea9", ready: "#a5d79b" };
+const NAME = "Vapo Control";
+const LINE = german ? "Temperatur · Abläufe · Verlauf" : "Temperature · Workflows · History";
+
+const f = n => n.toFixed(2);
+const text = (x, y, size, content, { weight = 700, fill = C.text, anchor = "start", spacing = 0 } = {}) =>
+  `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}" letter-spacing="${spacing}">${content}</text>`;
+
+/** Point on a circle; 0 degrees is at the top, clockwise. */
+const at = (cx, cy, r, deg) => [cx + r * Math.sin(deg * Math.PI / 180), cy - r * Math.cos(deg * Math.PI / 180)];
+
+/** An arc as path; [wave] > 0 swings the radius like the ring of the app while it heats up. */
+function arc(cx, cy, r, from, to, wave = 0, waves = 14) {
+  const steps = Math.ceil(Math.abs(to - from) * 2);
+  let d = "";
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps, deg = from + (to - from) * t;
+    const calm = Math.min(1, t * 8, (1 - t) * 8);  // flat ends
+    const [x, y] = at(cx, cy, r + wave * calm * Math.sin(t * waves * 2 * Math.PI), deg);
+    d += `${i ? "L" : "M"}${f(x)} ${f(y)}`;
+  }
+  return d;
+}
+
+const mix = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
+
+/** An arc whose color runs from [a] to [b] along its way (SVG has no such gradient): many short pieces. */
+function gradientArc(cx, cy, r, from, to, width, a, b) {
+  const count = 160, step = (to - from) / count;
+  let out = "";
+  for (let i = 0; i < count; i++) {
+    const t = i / (count - 1), smooth = t * t * (3 - 2 * t);
+    out += `<path d="${arc(cx, cy, r, from + i * step, from + (i + 1.35) * step)}" stroke="${mix(a, b, smooth)}" stroke-width="${width}" fill="none"/>`;
+  }
+  const cap = (deg, color) => { const [x, y] = at(cx, cy, r, deg); return `<circle cx="${f(x)}" cy="${f(y)}" r="${width / 2}" fill="${color}"/>`; };
+  return cap(from, a) + out + cap(to, b);
+}
+
+const blur = (id, deviation) => `<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${deviation}"/></filter>`;
+const DEFS = `<defs>${blur("soft", 13)}${blur("wide", 42)}</defs>`;
+const stroke = (d, color, width, extra = "") => `<path d="${d}" stroke="${color}" stroke-width="${width}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+
+/** The dial of the app: track, glowing arc up to [end], handle, temperature. */
+function dial(cx, cy, r, width, end) {
+  const from = -138, to = 138, full = arc(cx, cy, r, from, to), hot = arc(cx, cy, r, from, end), [hx, hy] = at(cx, cy, r, end);
+  return stroke(hot, C.glow, width * 2.2, `filter="url(#wide)" opacity=".55"`) + stroke(full, C.track, width)
+    + stroke(hot, C.glow, width * 1.7, `filter="url(#soft)"`) + stroke(hot, C.heat, width)
+    + `<circle cx="${f(hx)}" cy="${f(hy)}" r="${width * .92}" fill="${C.text}" stroke="${C.bg}" stroke-width="${width * .28}"/>`;
+}
+
+const VARIANTS = {
+  /** The dial beside the name: says at once what the app is for. */
+  ring() {
+    const cx = 262, cy = H / 2 + 22;
+    return dial(cx, cy, 172, 25, 74) + text(cx + 7, cy + 26, 96, "190°", { anchor: "middle" })
+      + text(cx, cy + 72, 27, german ? "bereit" : "ready", { anchor: "middle", weight: 500, fill: C.ready })
+      + text(512, H / 2 + 14, 80, NAME) + text(515, H / 2 + 62, 28, LINE, { weight: 400, fill: C.muted });
+  },
+
+  /** The ring as a horizon: heater orange runs into pump blue, as in the app while both are on. */
+  horizon() {
+    const cx = W / 2, r = 540, cy = H / 2 + 365, from = -78, to = 78;
+    return `<g filter="url(#wide)" opacity=".6">${gradientArc(cx, cy, r, from, to, 60, C.glow, C.airGlow)}</g>`
+      + `<g filter="url(#soft)">${gradientArc(cx, cy, r, from, to, 46, C.glow, C.airGlow)}</g>`
+      + gradientArc(cx, cy, r, from, to, 27, C.heat, C.air)
+      + text(cx, H / 2 + 58, 104, NAME, { anchor: "middle" }) + text(cx, H / 2 + 116, 32, LINE, { anchor: "middle", weight: 400, fill: C.muted });
+  },
+
+  /** A session: the temperature climbs its stairs, the pump runs on every landing. */
+  curve() {
+    const bottom = H, y = celsius => H - 62 - (celsius - 120) * 2.75, left = -20;
+    const landings = [[250, 470, 175], [540, 730, 185], [810, 1050, 195]];
+    let d = `M${left} ${f(y(112))}`, from = left, last = 112, bands = "", labels = "";
+    for (const [a, b, celsius] of landings) {
+      const span = a - from;
+      d += `C${from + span * .45} ${f(last === 112 ? y(150) : y(last))} ${from + span * .55} ${f(y(celsius))} ${a} ${f(y(celsius))}L${b} ${f(y(celsius))}`;
+      bands += `<rect x="${a + 12}" y="${f(y(celsius))}" width="${Math.min(b, W + 20) - a - 24}" height="${f(bottom - y(celsius))}" fill="url(#air)"/>`;
+      labels += text(a + (Math.min(b, W) - a) / 2, y(celsius) - 30, 34, `${celsius}°`, { anchor: "middle", weight: 500, fill: C.heat });
+      from = b; last = celsius;
+    }
+    return `<defs><linearGradient id="air" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.air}" stop-opacity=".42"/><stop offset="1" stop-color="${C.air}" stop-opacity=".04"/></linearGradient></defs>`
+      + bands + stroke(d, C.glow, 40, `filter="url(#wide)" opacity=".6"`) + stroke(d, C.glow, 22, `filter="url(#soft)"`) + stroke(d, C.heat, 12)
+      + labels + text(60, 122, 84, NAME) + text(64, 168, 28, LINE, { weight: 400, fill: C.muted });
+  },
+
+  /** The real control page on a phone (a picture of this repository). */
+  phone() {
+    const w = 330, h = w * 2402 / 1082, x = 640, y = 62;
+    const picture = `../../docs/manual/images/${german ? "de" : "en"}/device-control-ready.png`;
+    return `<circle cx="${x + w / 2}" cy="${y + 190}" r="230" fill="${C.glow}" opacity=".5" filter="url(#wide)"/>`
+      + `<g transform="rotate(5 ${x + w / 2} ${H / 2})"><clipPath id="screen"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="34"/></clipPath>`
+      + `<rect x="${x - 9}" y="${y - 9}" width="${w + 18}" height="${h + 18}" rx="43" fill="#0b0a0a" stroke="#4a4441" stroke-width="2"/>`
+      + `<image href="${picture}" x="${x}" y="${y}" width="${w}" height="${h}" clip-path="url(#screen)"/></g>`
+      + text(66, H / 2 + 8, 84, NAME) + text(70, H / 2 + 58, 28, LINE, { weight: 400, fill: C.muted });
+  },
+};
+
+document.body.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${DEFS}<rect width="${W}" height="${H}" fill="${C.bg}"/>${VARIANTS[variant]()}</svg>`;
+</script>
+</body>
+</html>

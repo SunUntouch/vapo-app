@@ -1,0 +1,9 @@
+Erste öffentliche Version.
+
+* Temperatur am Drehring, Heizung, Pumpe und Boost-Modi des Venty
+* Abläufe: Heizen, Pumpen, Warten und Wiederholen bauen oder aufnehmen
+* Einmal eingemessene Ballons mit automatischem Pumpenstopp, Schlauchmodus mit Zugzähler
+* Verlauf mit Temperaturkurven, Statistik und Reinigungs-Erinnerungen
+* Widgets, Kachel, Benachrichtigung, Sprachbefehle
+* Sicherheitsgrenzen und automatisches Backup (beides optional)
+* Demo-Geräte und Tour, ganz ohne Hardware

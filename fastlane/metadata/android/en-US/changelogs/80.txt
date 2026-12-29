@@ -1,0 +1,1 @@
+Button pairs on the backup and usage pages are equally high and keep their words whole.

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VapoBleHelper/VapoBleHelper.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VapoBleHelper.Tests/VapoBleHelper.Tests.csproj" />
+  </Folder>
+</Solution>

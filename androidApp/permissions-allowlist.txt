@@ -1,0 +1,39 @@
+# Allowlist of the permissions in the merged release manifest of :androidApp (inbox/vapo-app#109).
+#
+# Checked by `./gradlew :androidApp:checkReleasePermissions` (part of `check`, CI and the night run).
+# The merged manifest also holds what libraries add through the manifest merger, so a dependency
+# update cannot slip in a new permission unnoticed.
+#
+# Format: one entry per line, `<permission name> [attribute=value ...]`
+#   - attributes: usesPermissionFlags, maxSdkVersion (as written in the manifest)
+#   - `sdk23` marks a <uses-permission-sdk-23> element instead of <uses-permission>
+#   - `${applicationId}` stands for the application ID of the variant
+#   - `#` starts a comment; every entry says WHY it is needed (and where it comes from if not from us)
+# A permission in the manifest that is missing here, or whose attributes differ, fails the build.
+# An entry here that the manifest no longer has is only a warning: remove it from the list.
+
+# --- Own permissions (androidApp/src/main/AndroidManifest.xml) ---
+
+# Android 12+: find the vaporizer. Never used to derive the location; losing the flag would make the
+# scan a location permission, so the flag is part of the entry.
+android.permission.BLUETOOTH_SCAN usesPermissionFlags=neverForLocation
+# Android 12+: connect to and control the vaporizer
+android.permission.BLUETOOTH_CONNECT
+# Background service while a device is connected, with its control notification
+android.permission.FOREGROUND_SERVICE
+android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE
+# Control notification, "ready" and event notifications, safety warning
+android.permission.POST_NOTIFICATIONS
+# Keeps the CPU awake while a workflow, a recording or a delayed switch-off runs (screen off)
+android.permission.WAKE_LOCK
+# Short vibration of the optional "waiting for continue" reminder
+android.permission.VIBRATE
+
+# --- Added by libraries (source: manifest-merger-blame-release-report.txt) ---
+
+# androidx.core:core: signature permission of the app itself, guards receivers that androidx registers
+# with RECEIVER_NOT_EXPORTED on older Android versions. Grants nothing outside the app.
+${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+# com.journeyapps:zxing-android-embedded: QR code scanner, only requested at runtime when
+# "Scan QR code" is used (see README "Sources & thanks" and docs/privacy.md)
+android.permission.CAMERA

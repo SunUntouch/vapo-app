@@ -1,0 +1,77 @@
+[versions]
+agp = "9.5.0"
+kotlin = "2.4.21"
+composeMultiplatform = "1.12.2"
+dokka = "2.3.0"
+# Test coverage (JetBrains Kover, Apache 2.0): build tool only, not part of the app
+kover = "0.9.11"
+# Static analysis (inbox/vapo-app#76), build tools only, both Apache 2.0, not part of the app. detekt 2.0 is still
+# an alpha: the stable 1.23 line cannot read Kotlin 2.4 / AGP 9 projects. alpha.7 is built against Kotlin
+# Gradle plugin 2.4.21 + AGP 9.5; compose-rules 0.6.10 is the release built against detekt alpha.7. Raise the two
+# only together (also in a maintenance round), and not to detekt alpha.8 before the
+# project moves to Kotlin 2.5.
+detekt = "2.0.0-alpha.7"
+composeRules = "0.6.10"
+composeMaterial3 = "1.12.0-alpha03"
+coroutines = "1.11.0"
+activityCompose = "1.13.0"
+coreKtx = "1.19.1"
+lifecycle = "2.11.0"
+serialization = "1.12.0"
+# Native file dialogs of the Windows app (modern IFileDialog via JNA, MIT, inbox/vapo-app#115)
+filekit = "0.17.1"
+# Windows calls of the desktop app (window, keep awake, inbox/vapo-app#137); the version FileKit brings along anyway
+jna = "5.19.1"
+# QR codes (Apache 2.0); 3.4.1 = the core version zxing-android-embedded 4.3.0 is built for
+zxingCore = "3.4.1"
+zxingEmbedded = "4.3.0"
+# Baseline profile (inbox/vapo-app#72): plugin and macrobenchmark 1.5.0 = first stable line that supports
+# AGP 9 (the plugin itself accepts AGP 8.0 up to below 10.0); uiautomator/ext-junit = what benchmark-macro 1.5.0 uses
+benchmark = "1.5.0"
+profileinstaller = "1.4.1"
+uiautomator = "2.4.0"
+androidxTestExtJunit = "1.2.1"
+
+[libraries]
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxingCore" }
+zxing-android-embedded = { module = "com.journeyapps:zxing-android-embedded", version.ref = "zxingEmbedded" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+jna-platform = { module = "net.java.dev.jna:jna-platform", version.ref = "jna" }
+filekit-dialogs = { module = "io.github.vinceglb:filekit-dialogs", version.ref = "filekit" }
+kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
+kotlinx-coroutines-test ={ module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+compose-ui-backhandler = { module = "org.jetbrains.compose.ui:ui-backhandler", version.ref = "composeMultiplatform" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "composeMaterial3" }
+# Only for rendering the manual screenshots (shared/src/desktopManual), not part of the app
+compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "composeMultiplatform" }
+compose-material3-navigation-suite = { module = "org.jetbrains.compose.material3:material3-adaptive-navigation-suite", version.ref = "composeMaterial3" }
+
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "profileinstaller" }
+androidx-benchmark-macro-junit4 = { module = "androidx.benchmark:benchmark-macro-junit4", version.ref = "benchmark" }
+androidx-test-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
+androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "androidxTestExtJunit" }
+
+# Only on the detekt classpath (configuration detektPlugins)
+detekt-compose-rules = { module = "io.nlopez.compose.rules:detekt", version.ref = "composeRules" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+android-test = { id = "com.android.test", version.ref = "agp" }
+baselineprofile = { id = "androidx.baselineprofile", version.ref = "benchmark" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }

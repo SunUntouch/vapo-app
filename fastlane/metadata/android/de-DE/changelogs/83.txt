@@ -1,0 +1,1 @@
+Sortieren über einen Chip mit Menü; Ablauf-Kacheln mit gefülltem Startknopf; Temperaturring auch im Querformat; Korrekturen bei Volcano-Akku und „Nicht verbunden“ im Widget.

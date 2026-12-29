@@ -1,0 +1,1 @@
+Abläufe-Liste: Der Aufnahme-Knopf ist größer und beschriftet und verdeckt den Start-Pfeil des letzten Ablaufs nicht mehr.

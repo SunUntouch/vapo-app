@@ -1,0 +1,1 @@
+Neue optionale Sicherheitsgrenzen (⚙ → Sicherheit): höchste Zieltemperatur je Gerät, Warnung und Abschalten nach langem Heizen ohne Bedienung.

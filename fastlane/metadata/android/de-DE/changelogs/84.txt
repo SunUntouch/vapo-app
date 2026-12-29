@@ -1,0 +1,1 @@
+Ablauf-Start direkt im Temperaturring, im Lauf Weiter/Pause und die Schritte als Ring; Bedienung während eines Ablaufs gesperrt (mit Entsperren); App-Shortcuts zeigen zuerst die Favoriten.

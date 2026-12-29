@@ -1,0 +1,55 @@
+name: Bug report
+description: Something does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! This is an unofficial hobby project; please do not report problems of
+        the devices themselves here, and never leave a heating device unattended while testing.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Volcano Hybrid
+        - Venty
+        - Demo device (no hardware)
+        - Other / not device related
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: ⚙ → About Vapo Control
+      placeholder: "0.54.1"
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: "e.g. Xiaomi 14, HyperOS 2 (Android 15)"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect the Volcano
+        2. Start the workflow "…"
+        3. …
+  - type: textarea
+    id: log
+    attributes:
+      label: Run log (optional)
+      description: >
+        History tab → the session → run log → copy. It shows what the app sent and what the device
+        reported. It contains no personal data, but check it before pasting.
+      render: text

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empty room that takes one share: below the rows (so few entries do not grow too tall) or as the
+     empty second half of the last grid row. A FrameLayout: widgets may not contain a plain View. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    android:layout_weight="1" />

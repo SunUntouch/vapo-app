@@ -1,0 +1,24 @@
+name: Feature wish
+description: An idea or something you miss.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: wish
+    attributes:
+      label: What would you like to do?
+      description: Describe the situation and what is missing, not only the solution.
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      multiple: true
+      options:
+        - Volcano Hybrid
+        - Venty
+        - Both / not device related
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work? (optional)

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Images: contentDescription @null = decoration, or a button whose text is set in code (in-app language).
+     tools:ignore: RemoteViews needs these containers and sizes, the code shows and hides them by id. -->
+<!-- Favorites widget: the starred workflows sharing the room, with an optional connect button. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="12dp">
+    <!-- Title with the gold favorite star in front -->
+    <LinearLayout
+        tools:ignore="UseCompoundDrawables"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <ImageView
+            android:contentDescription="@null"
+            android:id="@+id/title_star"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginEnd="5dp"
+            android:src="@drawable/ic_w_star"
+            android:tint="#FFF5B400" />
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="#FFF2E6DC"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+    <!-- Connect / reconnect / choose device: one wide button with an icon in front -->
+    <LinearLayout
+        android:id="@+id/connects"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:orientation="horizontal">
+        <LinearLayout
+            tools:ignore="UselessParent"
+            android:id="@+id/conn1"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="@drawable/widget_button_bg"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+            <ImageView
+                android:contentDescription="@null"
+                android:id="@+id/conn1_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_w_link"
+                android:tint="#FFF2E6DC" />
+            <TextView
+                android:id="@+id/conn1_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="#FFF2E6DC"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
+    <!-- Nothing to show: an icon and why (no stars, all hidden here, none for this device), centered
+         in the free room like the app's empty states -->
+    <LinearLayout
+        android:id="@+id/empty_box"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+        <ImageView
+            android:contentDescription="@null"
+            android:id="@+id/empty_icon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginBottom="6dp"
+            android:alpha="0.7"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_star"
+            android:tint="#FFF2E6DC" />
+        <TextView
+            android:id="@+id/empty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="#FFF2E6DC"
+            android:textSize="13sp" />
+    </LinearLayout>
+    <!-- Favorites: rows added in code that share this room (they grow or shrink a little instead of
+         being cut off), and a "+N more" line below -->
+    <LinearLayout
+        android:id="@+id/fav_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical" />
+    <TextView
+        android:id="@+id/fav_more"
+        android:layout_width="match_parent"
+        android:layout_height="22dp"
+        android:gravity="center"
+        android:textColor="#FFF2E6DC"
+        android:textSize="13sp"
+        android:visibility="gone" />
+</LinearLayout>

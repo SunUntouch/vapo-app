@@ -1,0 +1,1 @@
+Widgets, notification and tile reworked: demo devices in the widget pickers, honest empty states, an optional heating progress bar (Android 16+), whole degrees, the device symbol in the status bar.

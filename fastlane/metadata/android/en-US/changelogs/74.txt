@@ -1,0 +1,1 @@
+New optional safety limits (⚙ → Safety): highest target temperature per device, warning and switch-off after long heating without operation.

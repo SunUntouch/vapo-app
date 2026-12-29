@@ -1,0 +1,1 @@
+New tour section "Settings" (on its own in ⚙ → Start the tour): 13 steps show where safety, reminders, notifications, backup and the device settings are.

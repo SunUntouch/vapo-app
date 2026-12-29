@@ -1,0 +1,1 @@
+No more lookup of a downloadable emoji font at start; the system emojis are used.

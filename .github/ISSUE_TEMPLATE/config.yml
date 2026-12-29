@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Known quirks and troubleshooting
+    url: https://github.com/SunUntouch/vapo-app/blob/main/docs/troubleshooting.md
+    about: Many connection problems (Venty pairing, Xiaomi install, Bluetooth) are explained here.

@@ -1,0 +1,1 @@
+Neue App-ID (io.github.sununtouch.vapocontrol): Die App wird als neue App neben der alten installiert. Daten per Sichern und Wiederherstellen umziehen, Widgets und die Schnelleinstellungs-Kachel neu einrichten.

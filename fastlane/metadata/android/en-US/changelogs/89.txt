@@ -1,0 +1,1 @@
+Workflow list: the record button is bigger and labelled "Record", and it no longer covers the start arrow of the last workflow.

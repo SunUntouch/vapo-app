@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Images: contentDescription @null = decoration, or a button whose text is set in code (in-app language).
+     tools:ignore: RemoteViews needs these containers and sizes, the code shows and hides them by id. -->
+<!-- Control widget, large: title, temperatures, controls (or connect button) and the favorites.
+     Padding, gaps and the control height follow the spacing setting (set in code). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:padding="12dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <!-- Connection state: grey not connected, amber connecting, green connected, red failed -->
+        <TextView
+            android:id="@+id/status_dot"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="5dp"
+            android:text="@string/widget_status_dot"
+            android:textColor="#FF8A817C"
+            android:textSize="11sp" />
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="#FFF2E6DC"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+        <!-- Bound to its device; a tap unbinds (back to "choose device") -->
+        <ImageView
+            android:contentDescription="@null"
+            android:id="@+id/btn_lock"
+            android:visibility="gone"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:padding="3dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_lock"
+            android:tint="#FFF2E6DC" />
+    </LinearLayout>
+    <TextView
+        android:id="@+id/temps"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#FFF2E6DC"
+        android:textSize="26sp" />
+    <!-- Target −/+ (a connected pair), heater and pump; the gaps between them are set in code -->
+    <LinearLayout
+        android:id="@+id/controls"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal">
+        <ImageView
+            android:contentDescription="@null"
+            android:id="@+id/btn_minus"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/widget_button_left"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_minus"
+            android:tint="#FFF2E6DC" />
+        <ImageView
+            android:contentDescription="@null"
+            android:id="@+id/btn_plus"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/widget_button_right"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_plus"
+            android:tint="#FFF2E6DC" />
+        <ImageView
+            android:contentDescription="@null"
+            android:id="@+id/btn_heater"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/widget_button_bg"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_heat"
+            android:tint="#FFF2E6DC" />
+        <ImageView
+            android:contentDescription="@null"
+            android:id="@+id/btn_pump"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/widget_button_bg"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_pump"
+            android:tint="#FFF2E6DC" />
+    </LinearLayout>
+    <!-- Connect / reconnect / choose device: one wide button with an icon in front -->
+    <LinearLayout
+        android:id="@+id/connects"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:orientation="horizontal">
+        <LinearLayout
+            tools:ignore="UselessParent"
+            android:id="@+id/conn1"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="@drawable/widget_button_bg"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp">
+            <ImageView
+                android:contentDescription="@null"
+                android:id="@+id/conn1_icon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="8dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_w_link"
+                android:tint="#FFF2E6DC" />
+            <TextView
+                android:id="@+id/conn1_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="#FFF2E6DC"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
+    <!-- Favorites: rows added in code that share this room (they grow or shrink a little instead of
+         being cut off), and a "+N more" line below -->
+    <LinearLayout
+        android:id="@+id/fav_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical" />
+    <TextView
+        android:id="@+id/fav_more"
+        android:layout_width="match_parent"
+        android:layout_height="22dp"
+        android:gravity="center"
+        android:textColor="#FFF2E6DC"
+        android:textSize="13sp"
+        android:visibility="gone" />
+</LinearLayout>

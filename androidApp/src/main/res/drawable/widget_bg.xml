@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget background: rounded shape, recolored (and made see-through) by a tint in code; the
+     color here is the default for the picker preview. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FF1E1916" />
+    <corners android:radius="22dp" />
+</shape>

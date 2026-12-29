@@ -1,0 +1,1 @@
+Sorting is one chip with a menu; workflow tiles get the filled start button; the dial stays in landscape; fixes for the Volcano battery line and the widget's "not connected".

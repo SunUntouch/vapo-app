@@ -1,0 +1,34 @@
+Vapo Control ist eine inoffizielle, frei anpassbare Bluetooth-LE-Steuerung für die Verdampfer Volcano Hybrid und Venty von Storz & Bickel, als Alternative zur offiziellen Web-App.
+
+<b>Steuern</b>
+* Zieltemperatur per Drehring, Stufen und Schnellwahl; Heizung, Pumpe und die Boost-Modi des Venty
+* Ein Satz sagt, was das Gerät gerade tut
+
+<b>Abläufe</b>
+* Befehlsketten: aufheizen, pumpen, warten, Ballon füllen, wiederholen, auf Tippen warten, Hinweis
+* Im Editor bauen oder einfach beim Bedienen aufnehmen
+* Favoriten, Sperren, Suche; als Datei oder QR-Code teilen
+
+<b>Extras für den Volcano</b>
+* Ballon-Profile mit automatischem Pumpenstopp
+* Schlauchmodus mit Zug-Timer, Zähler und Temperatur-Treppe
+
+<b>Verlauf</b>
+* Jede Sitzung mit Temperaturkurve, Statistik und Vergleich von Sitzungen
+* Notizen und Bewertungen, Wartungserinnerungen (z. B. Wasserfilter, Siebe)
+
+<b>Außerhalb der App</b>
+* Steuer-Benachrichtigung, Widgets, Schnelleinstellungs-Kachel, App-Verknüpfungen, Sprachbefehle
+* Kurze Benachrichtigungen, die Smartwatches weitergeben
+
+<b>Sicherheit und Backup</b>
+* Optionale Grenzen: höchste Zieltemperatur je Gerät, Warnung und Abschalten nach langem Heizen ohne Bedienung
+* Komplettes Backup in einer Datei, optional ein tägliches automatisches Backup in einen Ordner deiner Wahl
+
+<b>Privat</b>
+Keine Internet-Berechtigung, kein Konto, kein Tracking, keine Werbung. Deine Daten bleiben auf deinem Handy.
+
+Helles und dunkles Design, Farbpaletten oder Material You, Querformat, Unterstützung für Screenreader, Deutsch und Englisch. Mit Demo-Geräten lässt sich alles ohne Hardware ausprobieren.
+
+<b>Bitte beachten</b>
+Ein privates Hobbyprojekt, nicht verbunden mit der Storz & Bickel GmbH. Das Bluetooth-Protokoll ist nachgebaut. Ein Verdampfer ist ein Heizgerät: nie unbeaufsichtigt heizen lassen; Nutzung auf eigene Verantwortung. „Storz & Bickel“, „Volcano“ und „Venty“ sind Marken der Storz & Bickel GmbH und werden nur zur Bezeichnung der passenden Geräte genannt.

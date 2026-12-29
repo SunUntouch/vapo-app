@@ -1,0 +1,1 @@
+Start workflows right from the dial, with continue/pause and the steps as a ring while they run; controls locked during a workflow (with unlock); app shortcuts show favorites first.

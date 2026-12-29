@@ -1,0 +1,1 @@
+Verbindet nach dem App-Start sofort mit dem Gerät, statt erst zweimal ins Timeout zu laufen.

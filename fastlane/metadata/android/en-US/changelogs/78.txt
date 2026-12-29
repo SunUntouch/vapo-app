@@ -1,0 +1,1 @@
+Connects to a device right away after the app starts, instead of timing out twice first.

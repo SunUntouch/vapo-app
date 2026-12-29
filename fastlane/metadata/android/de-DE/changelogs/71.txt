@@ -1,0 +1,1 @@
+Verbindet sofort neu, wenn Bluetooth wieder eingeschaltet wird.

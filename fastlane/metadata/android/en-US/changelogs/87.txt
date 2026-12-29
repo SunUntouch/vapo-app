@@ -1,0 +1,1 @@
+A short guided tour on a simulated Volcano shows the basics: offered on the first start, any time in the settings under "Start the tour". Nothing gets hot, no device needed.

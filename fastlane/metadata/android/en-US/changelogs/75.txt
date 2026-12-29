@@ -1,0 +1,1 @@
+New optional automatic backup: one file per day into a folder of your choice, e.g. one the Nextcloud app uploads.

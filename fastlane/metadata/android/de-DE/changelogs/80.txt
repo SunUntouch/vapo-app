@@ -1,0 +1,1 @@
+Knopfpaare auf der Backup- und Statistikseite sind gleich hoch und trennen keine Wörter mehr.

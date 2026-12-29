@@ -1,0 +1,157 @@
+# detekt configuration (inbox/vapo-app#76).
+#
+# Applied on top of detekt's default rules (buildUponDefaultConfig = true), so this file only lists what
+# differs from the defaults. Every deviation says why. Run: ./gradlew detektAll (see docs/development.md).
+#
+# Rule of thumb for this project: a finding is either fixed, or the rule is tuned/disabled HERE with a reason,
+# or (rarely, one place) suppressed with @Suppress next to the code and a comment. There is no baseline file.
+
+# ---------------------------------------------------------------------------------------------- naming
+naming:
+  FunctionNaming:
+    # Composable functions are PascalCase by the Compose convention (checked by Compose>ComposableNaming).
+    ignoreAnnotated: ['Composable']
+  MatchingDeclarationName:
+    # Related small types live together in one file on purpose (e.g. a state class + its helpers).
+    active: false
+  TopLevelPropertyNaming:
+    # Compose-style constants and CompositionLocals (LocalXyz) are PascalCase, plain constants SCREAMING_CASE.
+    constantPattern: '[A-Za-z][_A-Za-z0-9]*'
+
+# ------------------------------------------------------------------------------------------ complexity
+complexity:
+  CyclomaticComplexMethod:
+    # A `when` over an enum or sealed type with one line per branch is flat, not complex.
+    ignoreSimpleWhenEntries: true
+    ignoreAnnotated: ['Composable']
+  LongMethod:
+    allowedLines: 80
+    # Composable UI functions describe a whole screen declaratively and are long by nature.
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    allowedFunctionParameters: 8
+    allowedConstructorParameters: 10
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    allowedFunctionsPerFile: 30
+    allowedFunctionsPerClass: 25
+    allowedFunctionsPerInterface: 40
+    allowedFunctionsPerObject: 30
+    allowedFunctionsPerEnum: 20
+    ignorePrivate: true
+    ignoreOverridden: true
+    # i18n/Strings.kt: the interface holds one function per text, that is the design (compile-time check
+    # that both languages are complete). Composable files carry many small components.
+    ignoreAnnotated: ['Composable']
+    excludes: ['**/i18n/**']
+  LargeClass:
+    excludes: ['**/i18n/**']
+  ComplexCondition:
+    allowedConditions: 4
+
+# ---------------------------------------------------------------------------------------------- style
+style:
+  MaxLineLength:
+    # Hard limit. The guideline is ~120 columns; 3 % of the lines are longer, mostly one-line Compose calls.
+    maxLineLength: 200
+    excludeCommentStatements: true
+    excludePackageStatements: true
+    excludeImportStatements: true
+    # Data tables, not code: one text per line, one SVG path per line.
+    excludes: ['**/i18n/Strings.kt', '**/ui/VapoIcons.kt']
+  MagicNumber:
+    # Unit conversions (percent, seconds, minutes, hours, milliseconds, rounding up, base 36) explain themselves.
+    ignoreNumbers: ['-1', '0', '1', '2', '10', '24', '36', '60', '100', '360', '500', '999', '1000', '3600', '1000000']
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreNamedArgument: true
+    ignoreEnums: true
+    ignoreAnnotation: true
+    ignoreExtensionFunctions: false
+    ignoreRanges: true
+    # UI: dp, sp, alpha and colour values are the design, named constants would not make them clearer.
+    # Tests and the manual-screenshot renderer use literal values on purpose.
+    excludes:
+      - '**/ui/**'
+      - '**/widget/**'
+      # Byte offsets, masks and shifts of the BLE packets are explained at the code and in docs/protocol.md;
+      # one constant per offset would hide the packet layout. The device core is reviewed in #77.
+      - '**/protocol/**'
+      # Demo devices: simulated values, not logic.
+      - '**/sim/**'
+      - '**/test/**'
+      - '**/commonTest/**'
+      - '**/desktopTest/**'
+      - '**/desktopManual/**'
+      - '**/androidTest/**'
+  ReturnCount:
+    max: 4
+    excludeGuardClauses: true
+    excludeReturnFromLambda: true
+  ThrowsCount:
+    max: 3
+  LoopWithTooManyJumpStatements:
+    maxJumpCount: 2
+  StringShouldBeRawString:
+    # A text with a few escaped quotes (translations, JSON snippets in tests) reads better as it is.
+    active: false
+
+# ------------------------------------------------------------------------------------------- empty blocks
+empty-blocks:
+  EmptyFunctionBlock:
+    # Test fakes and the screenshot renderer override functions that have nothing to do there.
+    ignoreOverridden: true
+
+# ------------------------------------------------------------------------------------------- exceptions
+exceptions:
+  TooGenericExceptionCaught:
+    # BLE stacks and Android framework calls throw a wide range of runtime exceptions (GATT errors,
+    # SecurityException, ForegroundServiceStartNotAllowedException, ...). Catching Exception / RuntimeException
+    # at those boundaries is deliberate: each place logs or reports the failure. What must never happen is a
+    # swallowed CancellationException, which coroutines>SuspendFunSwallowedCancellation below enforces.
+    exceptionNames:
+      - 'Error'
+      - 'Throwable'
+      - 'ArrayIndexOutOfBoundsException'
+      - 'IndexOutOfBoundsException'
+      - 'IllegalMonitorStateException'
+      - 'NullPointerException'
+  SwallowedException:
+    ignoredExceptionTypes:
+      - 'InterruptedException'
+      - 'MalformedURLException'
+      - 'NumberFormatException'
+      - 'ParseException'
+      # Translated into the app's own exception type / message on purpose
+      - 'TimeoutCancellationException'
+      - 'ActivityNotFoundException'
+
+coroutines:
+  SuspendFunSwallowedCancellation:
+    # Off by default (needs type resolution). A catch of Exception around a suspend call must rethrow
+    # CancellationException first, otherwise cancelling a scope does not stop the work.
+    active: true
+  InjectDispatcher:
+    # Dispatchers.IO is only used in the small file stores; tests replace the whole store, not the dispatcher.
+    active: false
+
+# ----------------------------------------------------------------------------------------------- Compose
+# Rules of io.nlopez.compose.rules:detekt (all active by default). Only the project-specific lists are set.
+Compose:
+  # The two library-API rules below are off: they ask every public composable for a Modifier parameter and one
+  # emitting root. That matters for a component library; here the screens are placed by one caller each. The
+  # UI block of the code review (inbox/vapo-app#79) decides per component where a Modifier is worth adding.
+  # Off: a LaunchedEffect without a suspend call is the usual way to react to a changed key (navigate,
+  # reset a selection, count a screen view); the alternatives have no key or need an onDispose.
+  UnnecessaryLaunchedEffect:
+    active: false
+  ModifierMissing:
+    active: false
+  MultipleEmitters:
+    active: false
+  CompositionLocalAllowlist:
+    active: true
+    # Locals that exist on purpose: they carry app-wide state that would otherwise be passed through every
+    # screen (strings, theme tokens, settings). Add new ones here with the reason in the commit.
+    allowedCompositionLocals: LocalOnPc,LocalSessions,LocalStatusColors,LocalStrings,LocalTempUnit,LocalTourCoveredBottom,LocalTourTargets,LocalUndoOffer,LocalUsage,LocalVapoShapes,LocalVapoTypography,LocalWidgetSupport

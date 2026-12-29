@@ -1,0 +1,1 @@
+Neuer Tour-Abschnitt „Einstellungen“ (einzeln unter ⚙ → Tour starten): zeigt in 13 Schritten, wo Sicherheit, Erinnerungen, Benachrichtigungen, Sichern und die Geräte-Einstellungen stehen.

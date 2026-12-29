@@ -1,0 +1,18 @@
+# Night-run check (smart-home#385): the Claude sandbox reads this file from main before each run and
+# runs it afterwards. "sh" because the Gradle wrapper is not executable in Windows-made repositories.
+set -e
+# Gesture tests in desktopTest (inbox/vapo-app#144) and the UI smoke test (inbox/vapo-app#129): Skia needs
+# libGL.so.1, which the sandbox VM lacks and cannot install
+# without root. Unpack the Debian packages once into a cache folder (apt-get download needs no root) and
+# point the loader there; on machines that have the library this does nothing.
+if ! { [ -e /usr/lib/x86_64-linux-gnu/libGL.so.1 ] || [ -e /usr/lib64/libGL.so.1 ]; }; then
+    gl_dir="$HOME/.cache/vapo-ui-smoke-gl"
+    if [ ! -e "$gl_dir/usr/lib/x86_64-linux-gnu/libGL.so.1" ]; then
+        mkdir -p "$gl_dir/debs"
+        (cd "$gl_dir/debs" && apt-get download libgl1 libglvnd0 libglx0 libx11-6 libxcb1 libxau6 libxdmcp6)
+        for deb in "$gl_dir"/debs/*.deb; do dpkg -x "$deb" "$gl_dir"; done
+    fi
+    export LD_LIBRARY_PATH="$gl_dir/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+sh ./gradlew --console=plain detektAll :shared:desktopTest :androidApp:assembleDebug :androidApp:lintDebug :androidApp:checkReleasePermissions :desktopApp:jvmTest
+sh ./gradlew --console=plain :shared:uiSmokeTest

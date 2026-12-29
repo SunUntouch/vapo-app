@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Images: contentDescription @null = decoration, the button's name is set in code (in-app language). -->
+<!-- Control widget, one line (from 40 dp height, inbox/vapo-app#90): status dot, the temperatures (or the
+     device name) and one button (heater, connect or choose device), its label shown when there is room.
+     Sizes match ControlWidgetParts in shared/…/ui/WidgetSizing.kt. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="10dp"
+    android:paddingVertical="4dp">
+    <!-- Connection state: grey not connected, amber connecting, green connected, red failed -->
+    <TextView
+        tools:ignore="SmallSp"
+        android:id="@+id/status_dot"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="5dp"
+        android:text="@string/widget_status_dot"
+        android:textColor="#FF8A817C"
+        android:textSize="10sp" />
+    <!-- The device name, or the temperatures (connected), short form "182 → 185 °C", and the dimmed device name " · Volcano"
+         behind them when the line is wide enough (inbox/vapo-app#104) -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+        <!-- Device name (not connected, not bound) -->
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="#FFF2E6DC"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/temps"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="#FFF2E6DC"
+            android:textSize="15sp" />
+        <TextView
+            android:id="@+id/row_name"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="#A6F2E6DC"
+            android:textSize="15sp" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/row_button"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/widget_button_bg"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp">
+        <ImageView
+            android:contentDescription="@null"
+            android:id="@+id/row_button_icon"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_w_heat"
+            android:tint="#FFF2E6DC" />
+        <TextView
+            android:id="@+id/row_button_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:maxLines="1"
+            android:textColor="#FFF2E6DC"
+            android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

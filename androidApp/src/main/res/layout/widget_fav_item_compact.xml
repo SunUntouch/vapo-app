@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Images: contentDescription @null = decoration, or a button whose text is set in code (in-app language).
+     tools:ignore: RemoteViews needs these containers and sizes, the code shows and hides them by id. -->
+<!-- One favorite workflow in a widget, compact mode. It stretches over its row (rows share the room of the list). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fav_item"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:background="@drawable/widget_button_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingEnd="8dp">
+    <TextView
+        android:id="@+id/fav_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="#FFF2E6DC"
+        android:textSize="13sp" />
+    <ImageView
+        android:contentDescription="@null"
+        android:id="@+id/fav_icon"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:src="@drawable/ic_w_play"
+        android:tint="#FFF2E6DC" />
+</LinearLayout>
