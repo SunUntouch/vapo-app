@@ -548,7 +548,7 @@ step. On Linux Skia needs `libGL.so.1` (package `libgl1`) even for offscreen ren
 
 ## CI
 
-GitHub Actions checks every push to `main`. All actions are pinned to a commit, all tools to a version and checksum:
+GitHub Actions checks every push to `main`. All actions are pinned to a commit, the downloaded scanners (gitleaks, OSV-Scanner) to a version and checksum:
 
 | Workflow | Runs | What it does |
 |----------|------|--------------|

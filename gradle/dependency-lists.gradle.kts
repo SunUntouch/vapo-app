@@ -45,7 +45,12 @@ fun packagesOf(configuration: Configuration, failOnUnresolved: Boolean): Set<Str
 }
 
 // The code of :shared and its dependencies are part of both
-val shippedClasspath = mapOf(":androidApp" to "releaseRuntimeClasspath", ":desktopApp" to "jvmRuntimeClasspath")[project.path]
+val shippedClasspaths = mapOf(":androidApp" to "releaseRuntimeClasspath", ":desktopApp" to "jvmRuntimeClasspath")
+// A renamed app would otherwise count as build only, where findings do not fail the scan
+shippedClasspaths.keys.forEach { path ->
+    if (rootProject.findProject(path) == null) throw GradleException("gradle/dependency-lists.gradle.kts: there is no project $path any more")
+}
+val shippedClasspath = shippedClasspaths[project.path]
 val listFolder = rootProject.layout.buildDirectory.dir("dependency-lists")
 
 val shippedDependencyList = shippedClasspath?.let { classpath ->
