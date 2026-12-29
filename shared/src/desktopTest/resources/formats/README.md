@@ -31,7 +31,8 @@ The files come out of the storage code of the release itself, never out of a lat
 3. Copy it into `shared/src/desktopTest/kotlin/sunny/app/sb/vapo/app` of that worktree, and `Generator.kt.txt` as `Generator.kt`
    beside it (extended by what is new). It saves the data through the repositories and the export of the app.
 4. `./gradlew :shared:desktopTest --tests "*app.Generator"` there writes `shared/build/formats`; copy it into the new folder.
-   The same for `desktopApp` (`:desktopApp:jvmTest --tests "*desktop.Generator"`).
+   The same for `desktopApp`: its `Generator.kt.txt` goes to `desktopApp/src/jvmTest/kotlin/sunny/app/sb/vapo/desktop/Generator.kt`
+   (`:desktopApp:jvmTest --tests "*desktop.Generator"`).
 5. Look through the files, add them with their checksums to `FrozenFormatTest`, and remove the worktree.
 
 The generator of `shared` sets the time zone UTC, because the statistics and the usage count by local days.

@@ -124,7 +124,8 @@ class FrozenFormatTest {
     @Test
     fun workflows() = runTest {
         val (device, files) = deviceWith("data")
-        // Changes nothing, but stores the document again
+        // Changes nothing, but stores the document again; without the old file only what is written now is compared
+        files.files.remove("workflows.json")
         device.workflows.syncBalloon(BalloonProfile("none", "none"))
         device.flush()
         assertKept("data/workflows.json", files.files.getValue("workflows.json"))
@@ -137,7 +138,9 @@ class FrozenFormatTest {
     @Test
     fun historyWithCurves() = runTest {
         val (device, files) = deviceWith("data")
-        // The session that 1.0.0 could not read is there now, which also stores the document again
+        // The session that 1.0.0 could not read is there now, which also stores the document again; without the old file only
+        // what is written now is compared
+        files.files.remove("sessions.json")
         testScheduler.runCurrent()
         assertEquals("s-unread", device.sessions.summaries.value.last().id)
         device.flush()

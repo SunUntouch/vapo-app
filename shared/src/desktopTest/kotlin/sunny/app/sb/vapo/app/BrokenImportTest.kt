@@ -45,7 +45,7 @@ class BrokenImportTest {
 
     /** 1,000 steps when unrolled, so one larger number makes more of them than a workflow may have. */
     private fun repeats() = WorkflowExchange.toFile(
-        listOf(Workflow(name = "Repeats", steps = listOf(WorkflowStep.Wait(1)) + List(3) { WorkflowStep.Repeat(steps = it + 1, times = 9) })),
+        listOf(Workflow(id = "w-repeats", name = "Repeats", steps = listOf(WorkflowStep.Wait(1)) + List(3) { WorkflowStep.Repeat(steps = it + 1, times = 9) })),
     )
 
     private val limits = SafetySettings(
@@ -120,10 +120,15 @@ class BrokenImportTest {
     /** The whole way: replacing the data by a damaged backup, and the start of the app after that. */
     @Test
     fun aDamagedBackupChangesNoSafetyLimitAndTheAppStartsAgain() {
+        var restored = 0
         check(phoneBackup, 1..RESTORES) { offer ->
             if (offer is ImportOffer.Restore)
+            {
                 restore(offer.backup)
+                restored++
+            }
         }
+        assertTrue(restored > RESTORES / 10, "only $restored backups were readable enough to be restored")
     }
 
     private fun restore(backup: Backup) = runTest {
@@ -158,13 +163,16 @@ class BrokenImportTest {
     @Test
     fun aDamagedBackupMergedLeavesTheSettingsAlone() {
         val own = Release100.settings.copy(safety = limits)
+        var merged = 0
         check(phoneBackup, 1..ROUNDS) { offer ->
             if (offer is ImportOffer.Restore)
             {
                 assertEquals(own, offer.backup.balloonsMergedInto(own).copy(balloons = own.balloons, deletedBalloons = own.deletedBalloons))
                 assertEquals(limits, offer.backup.restoredOver(own).safety)
+                merged++
             }
         }
+        assertTrue(merged > ROUNDS / 10, "only $merged backups were readable enough to be merged")
     }
 
     /** What the app does with each workflow: it can be shown, and no target in it gets past the limit of the user on its way to the device. */
