@@ -11,6 +11,7 @@ JDK 17 or newer and the Android SDK (`ANDROID_HOME` or `local.properties`) are n
 - Full check: `./gradlew detektAll :shared:desktopTest :androidApp:assembleDebug :androidApp:lintDebug :androidApp:checkReleasePermissions :desktopApp:jvmTest`,
   then `./gradlew :shared:uiSmokeTest` (all pages in edge states, takes minutes)
 - One test class: `./gradlew :shared:desktopTest --tests "*SafetyLimitsTest"`
+- After a change of dependencies: `./gradlew dependencyLists`, then `sh tools/scan-dependencies.sh` (needs `osv-scanner`)
 - Bluetooth helper for Windows (C#, .NET 10 SDK): `dotnet test VapoBleHelper.slnx -m:1` in `desktopApp/ble-helper`
 
 detekt and lint stay at zero findings, there are no baseline files. Use `detektAll`, plain `detekt` misses rules.
@@ -32,7 +33,7 @@ detekt and lint stay at zero findings, there are no baseline files. Use `detektA
 - Measure durations with `realtimeMillis()`; the wall clock jumps, other clocks stop while the phone sleeps.
 - Around suspend calls use `runCatchingCancellable`, plain `runCatching` swallows the cancellation.
 - Stored files and backups are read by older and newer versions: see "Files of a newer app version" in
-  `docs/architecture.md` before changing a stored class. New safety limits belong into `SafetySettings`.
+  `docs/architecture.md` before changing a stored class. `FrozenFormatTest` holds the files of 1.0.0, never change them. New safety limits belong into `SafetySettings`.
 - Log only through `SystemLog`, without addresses. The app has no INTERNET permission, and a new permission fails the build.
 - Every UI text exists in English and German (`i18n/Strings.kt`), in the words of the glossary in `docs/design-system.md`.
 - Do not weaken a test to make it pass.

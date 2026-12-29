@@ -1,0 +1,27 @@
+{
+    "id": "s-unread",
+    "address": "AA:BB:CC:00:00:01",
+    "label": "Küche",
+    "model": "VolcanoHybrid",
+    "startedAt": 1893780000000,
+    "endedAt": 1893780060000,
+    "samples": [
+        {
+            "t": 0,
+            "current": 170.0,
+            "target": 170.0,
+            "heater": true,
+            "pump": false
+        },
+        {
+            "t": 60,
+            "current": 170.0,
+            "target": 170.0,
+            "heater": false,
+            "pump": false
+        }
+    ],
+    "markers": [],
+    "hits": [],
+    "events": []
+}

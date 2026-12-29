@@ -32,7 +32,8 @@ Everything above `WinRt/` is plain .NET and is tested against `FakeBackend`; onl
 
 ## Commands
 
-The .NET 10 SDK is needed. Example for a portable one that is not on the PATH:
+The .NET 10 SDK is needed; `global.json` picks it when newer ones are installed too. Example for a portable one that is
+not on the PATH:
 
 ```bash
 export DOTNET_ROOT=C:/Tools/dotnet
@@ -45,7 +46,8 @@ $DOTNET publish src/VapoBleHelper -p:PublishProfile=win-x64 -m:1
 ```
 
 `publish` writes one self-contained, trimmed single file `publish/VapoBleHelper.exe` (win-x64, about 14 MB,
-no .NET installation needed on the target). The Gradle installer bundles that file.
+no .NET installation needed on the target). The Gradle installer bundles that file. The .NET runtime inside has the version
+that the installed SDK brings, and no scan checks it: use the newest patch for a release (`dotnet sdk check`).
 
 The program still runs on Windows 10 from version 2004 (`SupportedOSPlatformVersion` 10.0.19041.0); what needs the newer
 API is asked for with `OperatingSystem.IsWindowsVersionAtLeast`.

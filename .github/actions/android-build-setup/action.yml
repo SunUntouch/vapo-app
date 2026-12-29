@@ -1,0 +1,51 @@
+# Shared by the jobs that run Gradle. The repository has to be checked out before.
+
+name: Android build setup
+description: JDK 17 with the Gradle cache, checked Gradle wrapper, Android platform
+
+inputs:
+  cache-read-only:
+    description: >-
+      "true" restores the Gradle cache but never saves it. All jobs share one cache key and the first one to finish saves, so
+      only the job that downloads everything may save.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    # The project targets JVM 17 (jvmTarget in the build scripts). "cache: gradle" keeps ~/.gradle
+    # (caches + wrapper) keyed by the hash of the build files. gradle/actions/setup-gradle is not used on
+    # purpose: since v6 its caching is a proprietary component under Gradle's own terms (inbox issue 68).
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: "17"
+        cache: gradle
+        cache-read-only: ${{ inputs.cache-read-only }}
+
+    # What setup-gradle did besides caching: make sure gradle-wrapper.jar is the official one for the
+    # Gradle version in gradle-wrapper.properties, so a tampered jar never runs.
+    - name: Validate Gradle wrapper
+      shell: bash
+      run: |
+        set -euo pipefail
+        version=$(sed -n 's/^distributionUrl=.*gradle-\([0-9.]*\)-.*\.zip$/\1/p' gradle/wrapper/gradle-wrapper.properties)
+        expected=$(curl -fsSL "https://services.gradle.org/distributions/gradle-${version}-wrapper.jar.sha256")
+        echo "${expected}  gradle/wrapper/gradle-wrapper.jar" | sha256sum --check --strict
+
+    # The preinstalled runner SDK may not carry the newest platform yet: install it only when missing.
+    - name: Ensure Android platform for compileSdk
+      shell: bash
+      env:
+        # Must match compileSdk in androidApp/ and shared/build.gradle.kts.
+        ANDROID_PLATFORM: platforms;android-37.0
+      run: |
+        set -euo pipefail
+        sdk="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+        dir="$sdk/${ANDROID_PLATFORM//;//}"
+        if [ -d "$dir" ]; then
+          echo "Found $ANDROID_PLATFORM in $sdk"
+        else
+          echo "Installing $ANDROID_PLATFORM"
+          yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk" "$ANDROID_PLATFORM" > /dev/null
+        fi
