@@ -23,7 +23,7 @@ import sunny.app.sb.vapo.workflow.RunState
 import sunny.app.sb.vapo.workflow.Workflow
 import sunny.app.sb.vapo.workflow.WorkflowStep
 
-/** Ways to switch off, or not to switch on, that no other test would miss (mutation probe, inbox/vapo-app#172). */
+/** Ways to switch off, or not to switch on, whose loss no other test would notice (mutation probe, inbox/vapo-app#172). */
 class SwitchOffGapsTest {
     private val SafetyRig.volcano get() = sim as SimulatedVolcano
 
@@ -43,6 +43,19 @@ class SwitchOffGapsTest {
         rig.sleptMs = 10 * 60_000L
         advanceTimeBy(2_000)
         assertFalse(rig.volcano.heaterOn)
+        rig.controller.disconnect()
+    }
+
+    /** The same for the balloon limit: the time asleep counts, or the balloon would be filled far beyond its end. */
+    @Test
+    fun theBalloonLimitIsNotLateAfterThePhoneSlept() = runTest {
+        val rig = volcano(pumpLimitMs = 30_000)
+        rig.controller.setPumpManual(true)
+        advanceTimeBy(5_000)
+        assertTrue(rig.volcano.pumpOn)
+        rig.sleptMs = 60_000
+        advanceTimeBy(2_000)
+        assertFalse(rig.volcano.pumpOn)
         rig.controller.disconnect()
     }
 
