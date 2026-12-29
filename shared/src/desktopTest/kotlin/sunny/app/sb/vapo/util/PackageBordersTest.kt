@@ -68,7 +68,14 @@ class PackageBordersTest {
             .filter { it.to != from }.toList()
     }
 
-    private fun sources(): Map<String, String> = listOf("commonMain", "androidMain", "desktopMain").flatMap { set ->
+    /** Every folder src/...Main, so that a new platform is checked as well. */
+    private fun sourceSets(): List<String> {
+        val sets = File(repository, "shared/src").list().orEmpty().filter { it.endsWith("Main") }
+        assertTrue(sets.containsAll(listOf("commonMain", "androidMain", "desktopMain")), "source sets are missing, found $sets")
+        return sets
+    }
+
+    private fun sources(): Map<String, String> = sourceSets().flatMap { set ->
         val folder = File(repository, "shared/src/$set/kotlin")
         val files = folder.walk().filter { it.extension == "kt" }.toList()
         assertTrue(files.isNotEmpty(), "no sources in $folder")
