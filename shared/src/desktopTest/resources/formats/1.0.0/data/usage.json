@@ -1,0 +1,21 @@
+{
+    "since": 1893974400000,
+    "firstVersion": "1.0.0",
+    "screens": {
+        "screen.history": {
+            "opens": 5,
+            "totalMs": 60000,
+            "quickExits": 1
+        }
+    },
+    "actions": {
+        "target.dial": 42,
+        "pump.burst": 3
+    },
+    "settings": {
+        "theme.mode": {
+            "changes": 2,
+            "lastValue": "Dark"
+        }
+    }
+}

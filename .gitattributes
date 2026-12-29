@@ -5,3 +5,5 @@ gradlew text eol=lf
 *.bat text eol=crlf
 *.jar binary
 *.png binary
+# Files exactly as a released version wrote them (FrozenFormatTest): no byte may change, not even a line ending.
+**/src/*Test/resources/formats/** -text

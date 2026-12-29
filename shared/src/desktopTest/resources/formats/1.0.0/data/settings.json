@@ -1,0 +1,263 @@
+{
+    "theme": {
+        "mode": "Dark",
+        "pureBlack": true,
+        "dynamicColor": true,
+        "highContrast": true,
+        "primary": "#102030",
+        "secondary": "#203040",
+        "tertiary": "#304050",
+        "cornerRadius": 4,
+        "fontScale": 1.25
+    },
+    "language": "German",
+    "tempUnit": "Fahrenheit",
+    "quickTemps": [
+        176.7,
+        199.5
+    ],
+    "keepScreenOn": false,
+    "screenOn": "Active",
+    "readyNotification": true,
+    "readyQuietSec": 9,
+    "history": {
+        "showCurrent": false,
+        "showTarget": false,
+        "showPump": false,
+        "showHeater": false,
+        "showMarkers": false,
+        "smoothCurrent": false,
+        "smoothTarget": false,
+        "stats": [
+            "Duration",
+            "Heating",
+            "Pump",
+            "Average",
+            "Max",
+            "MaxTarget"
+        ],
+        "showCard": false,
+        "cardMinutes": 60,
+        "defaultMinutes": 5,
+        "keepCurves": 300,
+        "curveLimitLost": true,
+        "runLog": true,
+        "compareColors": "Grouped",
+        "compareColor": "#405060",
+        "compareGroup": "Month"
+    },
+    "recordStopOnHeaterOff": true,
+    "keepAlive": true,
+    "knownDevices": [
+        {
+            "address": "AA:BB:CC:00:00:01",
+            "name": "S&B VOLCANO H",
+            "model": "VolcanoHybrid",
+            "customName": "Küche",
+            "badgeIcon": "Leaf",
+            "badgeColor": "#506070",
+            "lastConnectedAt": 1894039200010,
+            "lastBatteryPercent": null
+        },
+        {
+            "address": "AA:BB:CC:00:00:02",
+            "name": "S&B VY",
+            "model": "Venty",
+            "customName": null,
+            "badgeIcon": "Letters",
+            "badgeColor": null,
+            "lastConnectedAt": 1894039200011,
+            "lastBatteryPercent": 77
+        },
+        {
+            "address": "AA:BB:CC:00:00:03",
+            "name": "S&B X",
+            "model": "Unknown",
+            "customName": null,
+            "badgeIcon": "Auto",
+            "badgeColor": null,
+            "lastConnectedAt": null,
+            "lastBatteryPercent": null
+        }
+    ],
+    "demoDevices": true,
+    "voiceControl": true,
+    "launcherShortcuts": true,
+    "notifyWorkflowEnd": true,
+    "notifyWorkflowHints": true,
+    "notifyConnectionLost": true,
+    "heatProgressNotification": true,
+    "safety": {
+        "maxTargetOn": true,
+        "maxTargetC": {
+            "AA:BB:CC:00:00:01": 190.5,
+            "AA:BB:CC:00:00:02": 185.0
+        },
+        "heatWarnOn": true,
+        "heatWarnMin": 25,
+        "heatOffAfterWarn": true,
+        "heatOffGraceMin": 3
+    },
+    "autoBackup": {
+        "enabled": true,
+        "folderUri": "content://com.example.files/tree/vapo",
+        "folderName": "Vapo",
+        "keep": 12,
+        "lastAt": 1894039200001,
+        "lastHash": -123456,
+        "lastSize": 65432,
+        "lastError": "no space",
+        "sync": {
+            "enabled": true,
+            "since": 1894039200002,
+            "otherSince": 1894039200003,
+            "oldMarkers": [
+                {
+                    "id": "old",
+                    "at": 1894039200004,
+                    "known": [
+                        1894039200005
+                    ],
+                    "until": 1894039200006
+                }
+            ],
+            "firstDone": true,
+            "lastAt": 1894039200007,
+            "lastFileAt": 1894039200008,
+            "lastChangeAt": 1894039200009,
+            "lastChange": {
+                "sessions": {
+                    "added": 1,
+                    "changed": 2,
+                    "deleted": 3
+                },
+                "workflows": {
+                    "added": 4,
+                    "changed": 5,
+                    "deleted": 6
+                },
+                "balloonsAdded": 7
+            },
+            "lastError": "not found",
+            "skipped": {
+                "name": "vapo-desktop-backup-2030-01-09.json",
+                "reason": "WrongClock"
+            }
+        }
+    },
+    "workflowSort": "Usage",
+    "workflowSortDescending": true,
+    "workflowFoldOthers": false,
+    "workflowListView": "Grouped",
+    "widgetStyle": "Custom",
+    "widgetOpacity": 40,
+    "widgetColor": "#607080",
+    "widgetListMode": "Grid",
+    "widgetHidden": {
+        "7": [
+            "w-full",
+            "w-lock"
+        ]
+    },
+    "widgetShowFavorites": false,
+    "widgetSpacing": "Airy",
+    "widgetColorByFunction": true,
+    "widgetFunctionColors": {
+        "temperature": "#111111",
+        "heater": "#222222",
+        "pump": "#333333",
+        "connect": "#444444",
+        "favorites": "#555555"
+    },
+    "widgetDevices": {
+        "7": "AA:BB:CC:00:00:01",
+        "8": "AA:BB:CC:00:00:02"
+    },
+    "waitReminder": true,
+    "waitReminderIntervalSec": 45,
+    "waitReminderWatch": true,
+    "recordLongPauseAsTap": true,
+    "recordLongPauseSec": 90,
+    "controlTab": "Hose",
+    "maintenanceReminders": true,
+    "maintenance": {
+        "AA:BB:CC:00:00:01": [
+            {
+                "id": "m-days",
+                "name": "Wasser wechseln",
+                "everyHours": 2,
+                "doneAt": 1894039200012,
+                "notifiedAt": 1894039200013,
+                "unit": "Days"
+            },
+            {
+                "id": "m-hours",
+                "name": "Siebe reinigen",
+                "everyHours": 12,
+                "doneAt": 0,
+                "notifiedAt": 0,
+                "unit": "HeatingHours"
+            }
+        ],
+        "AA:BB:CC:00:00:02": [
+            {
+                "id": "m-sessions",
+                "name": "Screens",
+                "everyHours": 5,
+                "doneAt": 1894039200014,
+                "notifiedAt": 0,
+                "unit": "Sessions"
+            }
+        ]
+    },
+    "steamAnimation": true,
+    "steamOnControl": true,
+    "steamStrength": 150,
+    "editorLanes": false,
+    "remoteOnStart": true,
+    "ringStart": false,
+    "dialToggles": false,
+    "pumpBurstSec": 6,
+    "hose": {
+        "enabled": true,
+        "hitSeconds": 11,
+        "stairs": true,
+        "stairStepC": 3,
+        "stairEvery": 2,
+        "stairMaxC": 205.5,
+        "idleOff": true,
+        "idleMinutes": 6
+    },
+    "balloons": [
+        {
+            "id": "b-large",
+            "name": "Groß 🎈",
+            "measurementsMs": [
+                30500,
+                31000
+            ],
+            "stopPercent": 90
+        }
+    ],
+    "manualBalloonId": "b-large",
+    "deletedBalloons": [
+        {
+            "id": "b-gone",
+            "at": 1894039200015,
+            "known": [],
+            "until": 0
+        }
+    ],
+    "usageLog": true,
+    "designVersion": 2,
+    "tutorial": {
+        "offerPending": true,
+        "step": "Save",
+        "returnAddress": "AA:BB:CC:00:00:01",
+        "section": "Settings",
+        "balloonIds": [
+            "b-tour"
+        ],
+        "workflowId": "w-tour"
+    }
+}

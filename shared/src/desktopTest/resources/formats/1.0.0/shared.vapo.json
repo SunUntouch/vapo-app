@@ -1,0 +1,117 @@
+{
+    "format": "vapo-workflows",
+    "version": 1,
+    "workflows": [
+        {
+            "id": "w-full",
+            "name": "Alles „auf einmal“",
+            "model": "VolcanoHybrid",
+            "steps": [
+                {
+                    "type": "target",
+                    "celsius": 181.5,
+                    "waitUntilReached": false
+                },
+                {
+                    "type": "heater",
+                    "on": true
+                },
+                {
+                    "type": "wait",
+                    "seconds": 12
+                },
+                {
+                    "type": "pump",
+                    "seconds": 20,
+                    "during": [
+                        {
+                            "atSec": 5,
+                            "celsius": 185.0
+                        },
+                        {
+                            "atSec": 15,
+                            "celsius": 190.5
+                        }
+                    ]
+                },
+                {
+                    "type": "heatMode",
+                    "mode": "Normal"
+                },
+                {
+                    "type": "heatMode",
+                    "mode": "Boost"
+                },
+                {
+                    "type": "heatMode",
+                    "mode": "SuperBoost"
+                },
+                {
+                    "type": "heatMode",
+                    "mode": "Off"
+                },
+                {
+                    "type": "notify",
+                    "text": "Gleich fertig"
+                },
+                {
+                    "type": "repeat",
+                    "steps": 2,
+                    "times": 3
+                },
+                {
+                    "type": "balloon",
+                    "profileId": "b-large",
+                    "name": "Groß 🎈",
+                    "ms": 27675,
+                    "during": [
+                        {
+                            "atSec": 9,
+                            "celsius": 192.0
+                        }
+                    ]
+                },
+                {
+                    "type": "waitTap",
+                    "text": "Ballon wechseln"
+                }
+            ],
+            "heaterOffAtEnd": false,
+            "favorite": false,
+            "lock": "None",
+            "runCount": 0,
+            "lastRunAt": null,
+            "changedAt": 0,
+            "contentAt": null,
+            "favoriteAt": null,
+            "lockAt": null,
+            "replaced": []
+        },
+        {
+            "id": "w-lock",
+            "name": "Venty",
+            "model": "Venty",
+            "steps": [
+                {
+                    "type": "target",
+                    "celsius": 180.0,
+                    "waitUntilReached": true
+                },
+                {
+                    "type": "wait",
+                    "seconds": 120
+                }
+            ],
+            "heaterOffAtEnd": true,
+            "favorite": false,
+            "lock": "None",
+            "runCount": 0,
+            "lastRunAt": null,
+            "changedAt": 0,
+            "contentAt": null,
+            "favoriteAt": null,
+            "lockAt": null,
+            "replaced": []
+        }
+    ]
+}

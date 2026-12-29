@@ -1,0 +1,21 @@
+package sunny.app.sb.vapo.desktop
+
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.WindowPlacement
+import androidx.compose.ui.window.WindowPosition
+import androidx.compose.ui.window.WindowState
+import java.io.File
+import kotlin.test.Test
+
+/** Wrote window.json of this folder, see README.md beside the files of `shared`. */
+class Generator {
+    @Test
+    fun write() {
+        val file = File("build/formats/window.json").apply { parentFile.mkdirs() }
+        val memory = WindowMemory(file)
+        memory.save(WindowState(size = DpSize(612.dp, 980.dp), position = WindowPosition(120.dp, 80.dp)))
+        // Only the flag changes
+        memory.save(WindowState(placement = WindowPlacement.Maximized, size = DpSize(1_920.dp, 1_080.dp)))
+    }
+}
