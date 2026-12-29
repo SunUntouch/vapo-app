@@ -27,3 +27,8 @@ tasks.register("detektAll") {
         ":androidApp:detektDebug",
     )
 }
+
+// Resolved dependencies of every module for the vulnerability scan (inbox/vapo-app#174): ./gradlew dependencyLists
+allprojects {
+    apply(from = rootProject.file("gradle/dependency-lists.gradle.kts"))
+}
