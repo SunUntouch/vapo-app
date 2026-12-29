@@ -1,0 +1,27 @@
+{
+    "id": "s-venty",
+    "address": "AA:BB:CC:00:00:02",
+    "label": "Venty",
+    "model": "Venty",
+    "startedAt": 1894125600000,
+    "endedAt": 1894125720000,
+    "samples": [
+        {
+            "t": 0,
+            "current": null,
+            "target": 190.0,
+            "heater": true,
+            "pump": false
+        },
+        {
+            "t": 120,
+            "current": null,
+            "target": 190.0,
+            "heater": true,
+            "pump": false
+        }
+    ],
+    "markers": [],
+    "hits": [],
+    "events": []
+}

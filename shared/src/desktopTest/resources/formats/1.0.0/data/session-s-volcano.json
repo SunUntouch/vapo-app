@@ -1,0 +1,471 @@
+{
+    "id": "s-volcano",
+    "address": "AA:BB:CC:00:00:01",
+    "label": "Küche",
+    "model": "VolcanoHybrid",
+    "startedAt": 1894039200000,
+    "endedAt": 1894039800000,
+    "samples": [
+        {
+            "t": 0,
+            "current": 21.5,
+            "target": 181.7,
+            "heater": true,
+            "pump": false
+        },
+        {
+            "t": 60,
+            "current": 181.0,
+            "target": 181.7,
+            "heater": true,
+            "pump": true
+        },
+        {
+            "t": 90,
+            "current": 180.5,
+            "target": 182.2,
+            "heater": true,
+            "pump": false
+        },
+        {
+            "t": 200,
+            "current": 183.0,
+            "target": 182.2,
+            "heater": true,
+            "pump": true
+        },
+        {
+            "t": 230,
+            "current": 182.0,
+            "target": 182.2,
+            "heater": false,
+            "pump": false
+        },
+        {
+            "t": 600,
+            "current": 90.0,
+            "target": 182.2,
+            "heater": false,
+            "pump": false
+        }
+    ],
+    "markers": [
+        {
+            "t": 5,
+            "workflow": "Alles „auf einmal“",
+            "stepIndex": 0,
+            "step": {
+                "type": "target",
+                "celsius": 181.5,
+                "waitUntilReached": false
+            },
+            "runStart": true
+        },
+        {
+            "t": 60,
+            "workflow": "Alles „auf einmal“",
+            "stepIndex": 3,
+            "step": {
+                "type": "pump",
+                "seconds": 20,
+                "during": [
+                    {
+                        "atSec": 5,
+                        "celsius": 185.0
+                    }
+                ]
+            },
+            "runStart": false
+        },
+        {
+            "t": 200,
+            "workflow": "Venty",
+            "stepIndex": 0,
+            "step": {
+                "type": "waitTap",
+                "text": "Ballon wechseln"
+            },
+            "runStart": null
+        }
+    ],
+    "hits": [
+        61,
+        205
+    ],
+    "events": [
+        {
+            "t": 1,
+            "kind": "Connected",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 5000,
+            "kind": "RunStart",
+            "celsius": null,
+            "number": 12,
+            "reported": null,
+            "ms": null,
+            "text": "Alles „auf einmal“",
+            "step": null
+        },
+        {
+            "t": 5010,
+            "kind": "StepStart",
+            "celsius": null,
+            "number": 0,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": {
+                "type": "target",
+                "celsius": 181.5,
+                "waitUntilReached": false
+            }
+        },
+        {
+            "t": 5020,
+            "kind": "TargetSent",
+            "celsius": 181.5,
+            "number": 5,
+            "reported": null,
+            "ms": 40,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 5300,
+            "kind": "TargetConfirmed",
+            "celsius": 181.5,
+            "number": 1,
+            "reported": null,
+            "ms": 280,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 5310,
+            "kind": "TargetMismatch",
+            "celsius": 181.5,
+            "number": 1,
+            "reported": 170.0,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 5320,
+            "kind": "TargetRetry",
+            "celsius": 181.5,
+            "number": 2,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 5330,
+            "kind": "TargetGaveUp",
+            "celsius": 181.5,
+            "number": null,
+            "reported": 170.0,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 5340,
+            "kind": "TargetOverridden",
+            "celsius": 181.5,
+            "number": null,
+            "reported": 175.0,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 5350,
+            "kind": "TargetStillSet",
+            "celsius": 181.5,
+            "number": null,
+            "reported": null,
+            "ms": 2100,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 5360,
+            "kind": "TargetReverted",
+            "celsius": 181.5,
+            "number": null,
+            "reported": 170.0,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 6000,
+            "kind": "Pause",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 7000,
+            "kind": "Resume",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 7100,
+            "kind": "TapContinue",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 7200,
+            "kind": "TickGap",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": 4321,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 7300,
+            "kind": "ManualTarget",
+            "celsius": 185.0,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 7400,
+            "kind": "ManualHeater",
+            "celsius": null,
+            "number": 1,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 7500,
+            "kind": "ManualPump",
+            "celsius": null,
+            "number": 0,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 7600,
+            "kind": "DeviceTarget",
+            "celsius": 185.0,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 7700,
+            "kind": "DeviceHeater",
+            "celsius": null,
+            "number": 1,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 7800,
+            "kind": "DevicePump",
+            "celsius": null,
+            "number": 1,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": null
+        },
+        {
+            "t": 7900,
+            "kind": "BleWrite",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "Target temp 3a 07 00 00",
+            "step": null
+        },
+        {
+            "t": 8000,
+            "kind": "RunFinished",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "Venty",
+            "step": null
+        },
+        {
+            "t": 8100,
+            "kind": "RunCancelled",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "Venty",
+            "step": null
+        },
+        {
+            "t": 9000,
+            "kind": "RunFailed",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "Disconnected",
+            "step": null,
+            "failure": "Disconnected"
+        },
+        {
+            "t": 9001,
+            "kind": "RunFailed",
+            "celsius": 190.5,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "HeatTimeout(celsius=190.5)",
+            "step": null,
+            "failure": "HeatTimeout"
+        },
+        {
+            "t": 9002,
+            "kind": "RunFailed",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "UnknownStep",
+            "step": null,
+            "failure": "UnknownStep"
+        },
+        {
+            "t": 9003,
+            "kind": "RunFailed",
+            "celsius": 185.0,
+            "number": 3,
+            "reported": 190.0,
+            "ms": null,
+            "text": "AboveLimit",
+            "step": null,
+            "failure": "AboveLimit"
+        },
+        {
+            "t": 9004,
+            "kind": "RunFailed",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "SafetyOff",
+            "step": null,
+            "failure": "SafetyOff"
+        },
+        {
+            "t": 9005,
+            "kind": "RunFailed",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "HeaterStaysOff",
+            "step": null,
+            "failure": "HeaterStaysOff"
+        },
+        {
+            "t": 9006,
+            "kind": "RunFailed",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "TooManySteps",
+            "step": null,
+            "failure": "TooManySteps"
+        },
+        {
+            "t": 9007,
+            "kind": "RunFailed",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "HoseIdle",
+            "step": null,
+            "failure": "HoseIdle"
+        },
+        {
+            "t": 9008,
+            "kind": "RunFailed",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "HeaterOffInWait",
+            "step": null,
+            "failure": "HeaterOffInWait"
+        },
+        {
+            "t": 9009,
+            "kind": "RunFailed",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "HeaterSwitchedOff",
+            "step": null,
+            "failure": "HeaterSwitchedOff"
+        },
+        {
+            "t": 9100,
+            "kind": "Error",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "write failed",
+            "step": null
+        },
+        {
+            "t": 600000,
+            "kind": "Disconnected",
+            "celsius": null,
+            "number": null,
+            "reported": null,
+            "ms": null,
+            "text": "",
+            "step": null
+        }
+    ]
+}

@@ -1,0 +1,179 @@
+package sunny.app.sb.vapo.app
+
+import java.io.File
+import java.util.TimeZone
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runTest
+import sunny.app.sb.vapo.history.Sample
+import sunny.app.sb.vapo.history.SessionRepository
+import sunny.app.sb.vapo.i18n.En
+import sunny.app.sb.vapo.settings.BalloonProfile
+import sunny.app.sb.vapo.settings.SettingsRepository
+import sunny.app.sb.vapo.storage.DamagedFiles
+import sunny.app.sb.vapo.storage.FileTextStore
+import sunny.app.sb.vapo.storage.InMemoryTextStore
+import sunny.app.sb.vapo.storage.StorageProblems
+import sunny.app.sb.vapo.storage.StoredData
+import sunny.app.sb.vapo.storage.TextStore
+import sunny.app.sb.vapo.storage.VapoJson
+import sunny.app.sb.vapo.storage.writeTo
+import sunny.app.sb.vapo.usage.UsageTracker
+import sunny.app.sb.vapo.workflow.DefaultWorkflows
+import sunny.app.sb.vapo.workflow.Workflow
+import sunny.app.sb.vapo.workflow.WorkflowExchange
+import sunny.app.sb.vapo.workflow.WorkflowRepository
+import sunny.app.sb.vapo.workflow.WorkflowStep
+
+/** Wrote the files of this folder, see README.md one folder up. Run in the source tree of the release, never in a later one. */
+class Generator {
+    private val out = File("build/formats").apply { deleteRecursively() }
+
+    /** One start of the app on the files of [store], like TestDevice, but at the time of the invented data. */
+    private inner class Device(store: TextStore, val scope: CoroutineScope, own: BackupSource = BackupSource.Phone) {
+        val problems = StorageProblems()
+        val damaged = DamagedFiles(store)
+        val settings = SettingsRepository(store, scope, damaged, problems)
+        val workflows = WorkflowRepository(store, scope, defaults = { DefaultWorkflows.all(En) }, clock = { Release100.NOW }, damaged = damaged, problems = problems)
+        val sessions = SessionRepository(store, scope, keepCurves = { settings.curveLimit }, clock = { Release100.NOW }, damaged = damaged, problems = problems)
+        val usage = UsageTracker(store, scope, clock = { Release100.NOW }, damaged = damaged, problems = problems)
+        val work = BackupWork(own, store, scope, settings, workflows, sessions, usage, problems, report = {}, clock = { Release100.NOW })
+
+        suspend fun start() = apply {
+            damaged.load()
+            settings.load()
+            usage.load()
+            workflows.load()
+            sessions.load()
+            work.resume()
+        }
+
+        suspend fun flush() {
+            settings.flush()
+            workflows.flush()
+            sessions.flush()
+            usage.flush()
+        }
+
+        suspend fun export(): BackupExport {
+            work.create()
+            assertEquals(BackupWorkState.Idle, work.state.first { it !is BackupWorkState.Running })
+            return assertNotNull(work.export.value)
+        }
+    }
+
+    private class Faulty(private val files: TextStore, val unreadable: String? = null, val readOnly: String? = null) : TextStore by files {
+        override suspend fun read(name: String): String? = if (name == unreadable) error("in use") else files.read(name)
+        override suspend fun write(name: String, content: String) = if (name == readOnly) error("disk full") else files.write(name, content)
+    }
+
+    private fun TestScope.newScope() = CoroutineScope(backgroundScope.coroutineContext + Job(backgroundScope.coroutineContext.job))
+
+    @Test
+    fun write() = runTest {
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
+        val backup = data()
+        desktopBackup()
+        shared()
+        interruptedRestore(backup)
+    }
+
+    private fun save(export: BackupExport) = File(out, export.fileName).outputStream().use { export.text.writeTo(it) }
+
+    /** The data folder of a phone, and its backup. */
+    private suspend fun TestScope.data(): Backup {
+        val r = Release100
+        val files = FileTextStore(File(out, "data"))
+        files.write("session-s-unread.json", VapoJson.encodeToString(r.unreadCurve))
+        // The list of the sessions is missing, and one curve file cannot be read: it is noted as "unread"
+        val device = Device(Faulty(files, unreadable = "session-s-unread.json"), newScope()).start()
+        device.settings.updateUncounted { r.settings }
+        device.usage.restore(r.usage)
+        val goneWorkflow = Workflow("w-gone", "Weg", changedAt = r.START + 30, replaced = listOf(r.START + 29))
+        device.workflows.replaceAll(r.workflows + goneWorkflow)
+        device.workflows.delete("w-gone")
+        val goneSession = r.summaryWithoutCurve.copy(id = "s-gone", endedAt = r.START + 60, changedAt = r.START + 50, replaced = listOf(r.START + 49))
+        device.sessions.mergeIn(r.summaries + goneSession, listOf(r.volcanoCurve, r.ventyCurve))
+        device.sessions.delete("s-gone")
+        device.damaged.noteRebuilt(StoredData.History)
+        device.flush()
+        val export = device.export()
+        // Every field has a value of its own, so none can get lost unnoticed
+        val known = export.text.value.copy(settings = r.settings, workflows = r.workflows.filterNot { it.hasUnknownStep })
+        assertEquals(setOf("Backup.version"), FullData.unset(known))
+        save(export)
+        device.scope.cancel()
+
+        val notices = InMemoryTextStore()
+        DamagedFiles(notices).run {
+            for (data in listOf(StoredData.Settings, StoredData.Workflows, StoredData.Usage))
+                setAside(data, data.name, "broken")
+            setAside(StoredData.Workflows, "newer", "newer", partlyRead = true)
+        }
+        for (name in listOf(DamagedFiles.NOTICE_FILE, DamagedFiles.PARTLY_FILE))
+            files.write(name, notices.files.getValue(name))
+        return assertNotNull(Backup.parse(export.text.asString()))
+    }
+
+    private suspend fun TestScope.desktopBackup() {
+        val device = Device(InMemoryTextStore(), newScope(), BackupSource.Desktop).start()
+        device.settings.updateUncounted {
+            it.copy(
+                balloons = listOf(BalloonProfile("b-pc", "PC", listOf(20_000))),
+                autoBackup = AutoBackupSettings(sync = HistorySyncSettings(enabled = true, since = Release100.START + 70)),
+            )
+        }
+        device.workflows.replaceAll(listOf(Release100.workflows[1]))
+        save(device.export())
+        device.scope.cancel()
+    }
+
+    private fun shared() {
+        File(out, "shared.vapo.json").writeText(WorkflowExchange.toFile(Release100.workflows.take(2)))
+        File(out, "shared-qr-code.txt").writeText(WorkflowExchange.toCompact(listOf(Release100.fullWorkflow)))
+    }
+
+    /** "Replace" on a device that has data of its own; its list of sessions cannot be written, and the app is started again and again. */
+    private suspend fun TestScope.interruptedRestore(backup: Backup) {
+        val dir = File(out, "restore")
+        val files = FileTextStore(dir)
+        Device(files, newScope()).start().run {
+            settings.updateUncounted { it.copy(balloons = listOf(BalloonProfile("b-here", "Hier", listOf(10_000)))) }
+            workflows.save(Workflow("w-here", "Hier", steps = listOf(WorkflowStep.Wait(5))))
+            sessions.save(Release100.unreadCurve.copy(id = "s-here", samples = listOf(Sample(0, 170.0, 170.0, heater = true))))
+            flush()
+            scope.cancel()
+        }
+        val stuck = Faulty(files, readOnly = SessionRepository.INDEX)
+        Device(stuck, newScope()).start().run {
+            work.replace(backup)
+            work.state.first { it is BackupWorkState.NotSaved }
+            // The user goes on meanwhile; the settings and the workflows of the restore are saved already
+            settings.updateUncounted { it.copy(pumpBurstSec = 8) }
+            workflows.recordRun("w-lock")
+            settings.flush()
+            workflows.flush()
+            scope.cancel()
+        }
+        suspend fun startAgain() = Device(stuck, newScope()).start().run {
+            work.state.first { it is BackupWorkState.NotSaved || it == BackupWorkState.GaveUp }
+            scope.cancel()
+        }
+        startAgain()
+        val givenUp = File(out, "restore-given-up")
+        dir.copyRecursively(File(out, "first"))
+        repeat(2) { startAgain() }
+        File(dir, BackupWork.PROGRESS).copyTo(File(givenUp, BackupWork.PROGRESS))
+        startAgain()
+        File(dir, BackupWork.GAVE_UP).copyTo(File(givenUp, BackupWork.GAVE_UP))
+        dir.deleteRecursively()
+        File(out, "first").renameTo(dir)
+    }
+}

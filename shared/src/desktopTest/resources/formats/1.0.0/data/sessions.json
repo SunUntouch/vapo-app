@@ -1,0 +1,139 @@
+{
+    "version": 1,
+    "sessions": [
+        {
+            "id": "s-venty",
+            "address": "AA:BB:CC:00:00:02",
+            "label": "Venty",
+            "model": "Venty",
+            "startedAt": 1894125600000,
+            "endedAt": 1894125780000,
+            "stats": {
+                "durationSec": 180,
+                "heatingSec": 180,
+                "pumpSec": 0,
+                "pumpPhases": 0,
+                "avgTemp": null,
+                "maxTemp": null,
+                "maxTarget": 190.0,
+                "workflows": [],
+                "targetSeconds": {
+                    "190": 180
+                },
+                "exactTargetSeconds": {},
+                "workflowRuns": {},
+                "hourSeconds": {
+                    "2-18": 180
+                },
+                "dayHourSeconds": {
+                    "2030-1-8-18": 180
+                },
+                "hits": 0
+            },
+            "hasCurve": true,
+            "note": "",
+            "rating": 0,
+            "changedAt": 0,
+            "noteAt": null,
+            "ratingAt": null,
+            "replaced": [],
+            "curveUntil": 1894125720000
+        },
+        {
+            "id": "s-volcano",
+            "address": "AA:BB:CC:00:00:01",
+            "label": "Küche",
+            "model": "VolcanoHybrid",
+            "startedAt": 1894039200000,
+            "endedAt": 1894039800000,
+            "stats": {
+                "durationSec": 600,
+                "heatingSec": 230,
+                "pumpSec": 60,
+                "pumpPhases": 2,
+                "avgTemp": 141.5,
+                "maxTemp": 183.0,
+                "maxTarget": 182.2,
+                "workflows": [
+                    "Alles „auf einmal“",
+                    "Venty"
+                ],
+                "targetSeconds": {
+                    "182": 230
+                },
+                "exactTargetSeconds": {
+                    "181.7": 90,
+                    "182.2": 140
+                },
+                "workflowRuns": {
+                    "Alles „auf einmal“": 1,
+                    "Venty": 1
+                },
+                "hourSeconds": {
+                    "1-18": 230
+                },
+                "dayHourSeconds": {
+                    "2030-1-7-18": 230
+                },
+                "hits": 2
+            },
+            "hasCurve": true,
+            "note": "Zitrus, sehr mild",
+            "rating": 4,
+            "changedAt": 1894039200047,
+            "noteAt": 1894039200045,
+            "ratingAt": 1894039200044,
+            "replaced": [
+                1894039200043,
+                1894039200042
+            ],
+            "curveUntil": null
+        },
+        {
+            "id": "s-old",
+            "address": "AA:BB:CC:00:00:03",
+            "label": "Altes Gerät",
+            "model": "Unknown",
+            "startedAt": 1893866400000,
+            "endedAt": 1893866490000,
+            "stats": {
+                "durationSec": 90,
+                "heatingSec": 90,
+                "pumpSec": 0,
+                "pumpPhases": 0,
+                "avgTemp": null,
+                "maxTemp": null,
+                "maxTarget": null,
+                "workflows": [],
+                "targetSeconds": {},
+                "exactTargetSeconds": {},
+                "workflowRuns": {},
+                "hourSeconds": {},
+                "dayHourSeconds": {},
+                "hits": 0
+            },
+            "hasCurve": false,
+            "note": "",
+            "rating": 1,
+            "changedAt": 0,
+            "noteAt": null,
+            "ratingAt": null,
+            "replaced": [],
+            "curveUntil": null
+        }
+    ],
+    "deleted": [
+        {
+            "id": "s-gone",
+            "at": 1895140800000,
+            "known": [
+                1894039200050,
+                1894039200049
+            ],
+            "until": 1894039200060
+        }
+    ],
+    "unread": [
+        "s-unread"
+    ]
+}

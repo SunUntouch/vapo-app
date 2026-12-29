@@ -1,0 +1,39 @@
+{
+    "version": 1,
+    "sessions": [
+        {
+            "id": "s-here",
+            "address": "AA:BB:CC:00:00:01",
+            "label": "Küche",
+            "model": "VolcanoHybrid",
+            "startedAt": 1893780000000,
+            "endedAt": 1893780060000,
+            "stats": {
+                "durationSec": 60,
+                "heatingSec": 0,
+                "pumpSec": 0,
+                "pumpPhases": 0,
+                "avgTemp": 170.0,
+                "maxTemp": 170.0,
+                "maxTarget": 170.0,
+                "workflows": [],
+                "targetSeconds": {},
+                "exactTargetSeconds": {},
+                "workflowRuns": {},
+                "hourSeconds": {},
+                "dayHourSeconds": {},
+                "hits": 0
+            },
+            "hasCurve": true,
+            "note": "",
+            "rating": 0,
+            "changedAt": 0,
+            "noteAt": null,
+            "ratingAt": null,
+            "replaced": [],
+            "curveUntil": null
+        }
+    ],
+    "deleted": [],
+    "unread": []
+}
