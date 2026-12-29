@@ -1,0 +1,23 @@
+#!/bin/sh
+# Looks for secrets in the staged changes before a commit (inbox/vapo-app#174). A secret that is committed stays in the
+# history, and every push is public at once; the scan in secrets.yml only comes after that.
+#
+# Installed by hand, see docs/development.md, "Secret scan before a commit". Do not set core.hooksPath to this folder: it
+# would switch off every other hook of the clone.
+
+if ! command -v gitleaks > /dev/null 2>&1; then
+    cat >&2 <<'EOF'
+pre-commit: gitleaks was not found, so nothing was checked and NOTHING WAS COMMITTED.
+Install it (https://github.com/gitleaks/gitleaks#installing) and make sure it is on the PATH.
+To commit this once without the check: git commit --no-verify
+EOF
+    exit 1
+fi
+
+gitleaks git --staged --redact --no-banner --log-level warn --verbose . && exit 0
+
+cat >&2 <<'EOF'
+pre-commit: gitleaks found a secret in the staged changes (above) or could not run. NOTHING WAS COMMITTED.
+Take the secret out and stage the file again. If it is a false alarm, add the comment gitleaks:allow to that line.
+EOF
+exit 1
