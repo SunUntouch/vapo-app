@@ -22,9 +22,10 @@ vapo-app/
 │       │   │   ├── BleVaporizer.kt         Base class: connection session
 │       │   │   ├── VolcanoDevice.kt        Volcano implementation (notifications)
 │       │   │   ├── VentyDevice.kt          Venty implementation (polling)
+│       │   │   ├── EffectiveTarget.kt      Target plus boost offsets, highest target below a limit
 │       │   │   └── OwedOff.kt              Switch-offs kept until the device reports them
 │       │   ├── sim/DemoDevices.kt          Simulated Volcano/Venty + DemoBlePlatform
-│       │   ├── history/                Session model, SessionRecorder (samples, idle/grace),
+│       │   ├── history/                Session model,
 │       │   │                               SessionRepository (index kept for good + limited curves),
 │       │   │                               StatsData (periods, heat index, list groups, sorting),
 │       │   │                               Compare (alignment, fading, color modes),
@@ -53,6 +54,7 @@ vapo-app/
 │       │   │                               and its parts, see "Parts of the controller"; typed AppMessage,
 │       │   │                               VoiceCommand.kt (understands and runs a spoken command),
 │       │   │                               Safety.kt (safety limits: settings, SafetyWatch),
+│       │   │                               SessionRecorder.kt (records the session: samples, idle/grace),
 │       │   │                               Backup.kt + AutoBackup.kt (full and automatic backup),
 │       │   │                               BackupWork.kt (create and restore, survives the UI),
 │       │   │                               HistorySync.kt (sync phone/PC through the backup folder),
@@ -223,6 +225,29 @@ vapo-app/
    (`AppMessage`, `RunFailure`, `InfoKey`/`InfoValue`); only the UI turns them into text.
 5. **Platform code stays thin.** Per platform there is only the BLE binding and an entry point.
    For Windows, `desktopApp` has the second `BlePlatform`.
+
+**Package borders** (inbox/vapo-app#175). What the packages of `shared` may name of each other. `PackageBordersTest` checks
+the sources of all platforms and this table, so a new package or direction needs an entry in both.
+
+| Package | May use | Why |
+|---|---|---|
+| `util` | - | Helpers without knowledge of the app |
+| `protocol` | - | Only bytes, see principle 1 |
+| `storage` | - | Files and tolerant reading; the types to store are handed in |
+| `ble` | `protocol` | The debug log names the characteristics; the connections themselves carry only bytes |
+| `device` | `ble`, `protocol`, `storage`, `util` | `storage` only for reading enums of a newer version |
+| `sim` | `ble`, `device`, `protocol`, `settings` | Simulated devices, and which of them the pickers show |
+| `workflow` | `ble`, `device`, `history`, `i18n`, `settings`, `storage`, `util` | The runner writes the run log; the examples have names in two languages; balloon profiles are settings |
+| `history` | `ble`, `device`, `i18n`, `protocol`, `storage`, `util`, `workflow` | Sessions hold the workflow steps that ran; `i18n` for calendar and °C/°F |
+| `settings` | `device`, `history`, `i18n`, `storage`, `workflow`, `app.AutoBackupSettings`, `app.HoseSettings`, `app.SafetySerializer`, `app.SafetySettings`, `app.TutorialSettings` | One file holds the settings of all parts, so it names these classes of `app`, and nothing else of it |
+| `usage` | `history`, `settings`, `storage`, `util` | Statistics of the own use |
+| `i18n` | `app`, `ble`, `device`, `history`, `settings`, `storage`, `util`, `workflow` | Turns the typed values of all parts into text, see principle 4 |
+| `app` | `ble`, `device`, `history`, `i18n`, `protocol`, `settings`, `sim`, `storage`, `usage`, `util`, `workflow` | Brings the parts together; never `ui` |
+| `ui` | `app`, `ble`, `device`, `history`, `i18n`, `protocol`, `settings`, `sim`, `storage`, `usage`, `util`, `workflow` | Nothing in `shared` uses it |
+
+The border that matters most: `protocol`, `ble`, `device`, `workflow`, `storage` and `history` know neither `app` nor `ui`.
+What needs the controller, such as `SessionRecorder`, belongs into `app`. `workflow`, `history`, `settings` and `i18n` use
+each other in circles; that is how the code is, not a goal.
 
 **Parts of the controller** (`app/`, inbox/vapo-app#83). `VapoController` is what the UI, the widgets and the notification
 talk to. It holds the active device, connecting and leaving it, the commands to it (heater, pump, target) and the

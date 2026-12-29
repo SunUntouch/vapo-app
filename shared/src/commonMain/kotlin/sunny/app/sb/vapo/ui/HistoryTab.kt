@@ -20,8 +20,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.launch
+import sunny.app.sb.vapo.app.SessionRecorder
 import sunny.app.sb.vapo.ble.BleLog
-import sunny.app.sb.vapo.history.SessionRecorder
 import sunny.app.sb.vapo.history.SessionRepository
 import sunny.app.sb.vapo.i18n.De
 import sunny.app.sb.vapo.i18n.formatDateTime

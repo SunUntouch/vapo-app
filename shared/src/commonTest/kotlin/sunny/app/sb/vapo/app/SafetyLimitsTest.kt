@@ -3,6 +3,9 @@ package sunny.app.sb.vapo.app
 import sunny.app.sb.vapo.device.DeviceModel
 import sunny.app.sb.vapo.device.HeatMode
 import sunny.app.sb.vapo.device.VaporizerState
+import sunny.app.sb.vapo.device.effectiveTarget
+import sunny.app.sb.vapo.device.limitedTarget
+import sunny.app.sb.vapo.device.offsetOf
 import sunny.app.sb.vapo.protocol.VentyProtocol
 import sunny.app.sb.vapo.protocol.VolcanoProtocol
 import kotlin.test.Test

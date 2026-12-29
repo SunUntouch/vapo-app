@@ -50,11 +50,11 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import sunny.app.sb.vapo.app.SessionRecorder
 import sunny.app.sb.vapo.device.DeviceModel
 import sunny.app.sb.vapo.history.MAX_COMPARED
 import sunny.app.sb.vapo.history.Session
 import sunny.app.sb.vapo.history.SessionGroup
-import sunny.app.sb.vapo.history.SessionRecorder
 import sunny.app.sb.vapo.history.SessionRepository
 import sunny.app.sb.vapo.history.SessionSort
 import sunny.app.sb.vapo.history.SessionSummary

@@ -37,12 +37,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import sunny.app.sb.vapo.app.SessionRecorder
 import sunny.app.sb.vapo.device.DeviceModel
 import sunny.app.sb.vapo.history.Session
 import sunny.app.sb.vapo.history.SessionMarker
 import sunny.app.sb.vapo.history.EventKind
 import sunny.app.sb.vapo.history.SessionEvent
-import sunny.app.sb.vapo.history.SessionRecorder
 import sunny.app.sb.vapo.history.SessionRepository
 import sunny.app.sb.vapo.history.SessionStats
 import sunny.app.sb.vapo.history.isProblem

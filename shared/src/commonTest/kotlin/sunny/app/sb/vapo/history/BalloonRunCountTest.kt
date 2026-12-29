@@ -15,7 +15,7 @@ class BalloonRunCountTest {
     private val balloon = WorkflowStep.FillBalloon(profileId = "p", name = "Big", ms = 12_500)
 
     /**
-     * The markers [SessionRecorder] takes while [w] runs: one whenever the step index changes
+     * The markers `SessionRecorder` takes while [w] runs: one whenever the step index changes
      * (every step is assumed to last long enough to be seen).
      */
     private fun markersOf(w: Workflow): List<SessionMarker> =

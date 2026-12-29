@@ -133,7 +133,7 @@ fun VapoApp(
     /** History sync with the phone or PC through the backup folder (inbox/vapo-app#123); null = not available. */
     historySync: HistorySyncActions? = null,
     /** Session history (recorder of the running session + stored sessions); null = not available. */
-    sessionRecorder: sunny.app.sb.vapo.history.SessionRecorder? = null,
+    sessionRecorder: sunny.app.sb.vapo.app.SessionRecorder? = null,
     sessions: sunny.app.sb.vapo.history.SessionRepository? = null,
     /** Colors of a widget style on this platform (for the widget preview); null = default look. */
     widgetColors: ((sunny.app.sb.vapo.settings.AppSettings) -> WidgetColors)? = null,

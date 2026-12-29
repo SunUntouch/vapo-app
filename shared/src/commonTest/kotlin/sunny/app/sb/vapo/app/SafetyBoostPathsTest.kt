@@ -8,6 +8,7 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runTest
 import sunny.app.sb.vapo.device.DeviceModel
 import sunny.app.sb.vapo.device.HeatMode
+import sunny.app.sb.vapo.device.effectiveTarget
 import sunny.app.sb.vapo.sim.SimulatedVenty
 import sunny.app.sb.vapo.testing.SafetyRig
 import sunny.app.sb.vapo.testing.limitOf

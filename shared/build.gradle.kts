@@ -74,10 +74,12 @@ kotlin {
     }
 }
 
-// SystemLogCallsTest reads the sources of all modules: a change there has to run it again
+// SystemLogCallsTest and PackageBordersTest read the sources of the modules: a change there has to run them again
 tasks.named("desktopTest") {
     inputs.files(fileTree("src") { include("*Main/**/*.kt") }, fileTree("../androidApp/src/main"), fileTree("../desktopApp/src/jvmMain"))
         .withPropertyName("sourcesOfAllModules").withPathSensitivity(PathSensitivity.RELATIVE)
+    // PackageBordersTest compares its table with the one in the docs
+    inputs.file("../docs/architecture.md").withPropertyName("architectureDocs").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 // Static analysis (detekt, inbox/vapo-app#76). Kotlin Multiplatform has no src/main/kotlin, so the whole

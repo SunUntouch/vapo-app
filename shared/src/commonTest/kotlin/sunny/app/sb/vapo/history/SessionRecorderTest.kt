@@ -12,6 +12,7 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
 import sunny.app.sb.vapo.app.FoundDevice
+import sunny.app.sb.vapo.app.SessionRecorder
 import sunny.app.sb.vapo.app.VapoController
 import sunny.app.sb.vapo.app.toggleHeater
 import sunny.app.sb.vapo.ble.BleAdvertisement
