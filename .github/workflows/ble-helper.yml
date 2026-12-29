@@ -1,0 +1,53 @@
+# The Bluetooth helper of the desktop app, a C# program for Windows (inbox/vapo-app#174). The same commands as in
+# desktopApp/ble-helper/README.md. Its own workflow, because only a whole workflow can have a path filter.
+
+name: Bluetooth helper
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "desktopApp/ble-helper/**"
+      - ".github/workflows/ble-helper.yml"
+  pull_request:
+    paths: *paths
+  schedule:
+    - cron: "33 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ble-helper-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # Needs Windows (target net10.0-windows). The image brings the .NET 10 SDK, global.json picks it among the others.
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: desktopApp/ble-helper
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # NU1901 to NU1904: a package has a known vulnerability (low to critical), otherwise only a warning
+      - name: Restore and check the NuGet packages
+        run: dotnet restore VapoBleHelper.slnx "-warnaserror:NU1901;NU1902;NU1903;NU1904"
+
+      - name: Tests
+        run: dotnet test VapoBleHelper.slnx --no-restore -m:1
+
+      - name: Formatting and code style
+        run: dotnet format VapoBleHelper.slnx --no-restore --verify-no-changes
+
+  report-weekly-failure:
+    needs: test
+    if: failure() && github.event_name == 'schedule'
+    permissions:
+      issues: write
+    uses: ./.github/workflows/report-weekly-failure.yml
