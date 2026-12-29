@@ -495,6 +495,7 @@ The tests of `:shared` (`commonTest` plus, in `desktopTest`, the ones that need 
 | `RingStartTest` | (`desktopTest`, headless Compose) double taps on the workflow button in the dial's gap and in the remote control, "cancel" works at once, a drag does not cross over to another device |
 | `SequencerGestureTest` | (`desktopTest`, headless Compose) the lane editor follows a changed target device and window width |
 | `PackageBordersTest` | (`desktopTest`) which package of `shared` may use which other one, against the table "Package borders" in [architecture.md](architecture.md); a new package or direction needs an entry in both |
+| `WallClockUseTest` | (`desktopTest`) everything that measures a length (pump, heater, warnings) uses `realtimeMillis()`; the few places in the shared code that may use the wall clock are listed there, a new one is added with its reason |
 | `FileTextStoreTest` | (`desktopTest`) file store: write via a temporary file, overwrite, delete, folders are not files, a locked file is an error and not a missing file |
 | `LoadGuardTest` | changes made before a repository has loaded are applied to the loaded data, an unreadable file is never written, unknown settings delete no curves |
 | `SaveQueueTest` | a failed save is repeated, told once and never replaces a newer one; order of the writes, cancelling is no failure |
