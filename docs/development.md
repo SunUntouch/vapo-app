@@ -9,6 +9,8 @@ Building, running without hardware, developer tools, tests and versions.
 - **JDK 17+** (tested with JDK 23; alternatively Gradle/Android Studio bring their own JBR)
 - **Android SDK** with platform 37, path in `local.properties` (`sdk.dir=…`, not checked in)
 - Android device with **Android 12 (API 31)** or newer and Bluetooth LE, or an emulator (see below)
+- Optional: [OSV-Scanner](https://google.github.io/osv-scanner/) for the [vulnerability scan](#dependencies-with-known-vulnerabilities),
+  [gitleaks](https://github.com/gitleaks/gitleaks) for the [secret scan](#secret-scan-before-a-commit)
 - Optional: Python 3.10+ with `bleak` for the [developer tools](#developer-tools)
 
 ### Build & install
@@ -373,13 +375,56 @@ to the allowlist with a comment on why (and to [privacy.md](privacy.md)), or dro
 `tools:node="remove"` in the app manifest. The task is a self-contained section at the end of
 `androidApp/build.gradle.kts`, reads the manifest via the AGP artifacts API and needs neither R8 nor signing.
 
+### Dependencies with known vulnerabilities
+
+```bash
+./gradlew dependencyLists && sh tools/scan-dependencies.sh
+```
+
+Looks up the resolved Gradle dependencies, transitive ones included, in the [OSV database](https://osv.dev/). `dependencyLists`
+writes them to `build/dependency-lists/` in the format of Gradle's lock files, because
+[OSV-Scanner](https://google.github.io/osv-scanner/) reads neither build scripts nor the version catalog
+([`gradle/dependency-lists.gradle.kts`](../gradle/dependency-lists.gradle.kts)). The lists are not committed. There are two:
+
+- **shipped:** what goes into the APK and the desktop installer. A finding fails the scan and the CI run.
+- **build:** plugins, compilers, lint and tests. Findings are only shown, malicious packages (`MAL-…`) fail.
+
+For a finding in `shipped`, raise the library that brings the package along (`./gradlew :androidApp:dependencyInsight
+--configuration releaseRuntimeClasspath --dependency <name>`, for the desktop app `:desktopApp` and `jvmRuntimeClasspath`).
+If there is no fixed version and the app does not use the affected code, ignore that one ID with a reason and an
+end date in an [`osv-scanner.toml`](https://google.github.io/osv-scanner/configuration/) and pass it with `--config` in the script.
+
+Not covered: the runtimes inside the Windows installer. Java comes from the JDK that packages it, .NET from the SDK that
+publishes the Bluetooth helper, so use the newest patch of both for a release. CI runs on Linux and therefore looks up the
+Linux package of the native Skia library, in the same version as the one for Windows.
+
+### Secret scan before a commit
+
+CI scans every push for secrets, but a push is public at once. A hook looks at the staged changes before that. It needs
+[gitleaks](https://github.com/gitleaks/gitleaks#installing) on the PATH and is installed once per clone, in Git Bash or on
+Linux, in the root folder:
+
+```bash
+hook="$(git rev-parse --git-path hooks)/pre-commit"
+cp -i tools/git-hooks/pre-commit "$hook" && chmod +x "$hook"
+```
+
+`cp -i` asks before it replaces a `pre-commit` hook of your own; answer no then and call `tools/git-hooks/pre-commit` from
+yours. Other hooks such as `pre-push` keep working. Do not point `core.hooksPath` at the folder instead, that would switch them
+off. Worktrees of the clone share the hook. It is a copy: repeat the commands when the file changes.
+
+The hook stops the commit when it finds something, and also when gitleaks is missing. `git commit --no-verify` skips it
+once. A false alarm gets the comment `gitleaks:allow` on its line.
+
 ## Tests
 
 ```powershell
 .\gradlew.bat :shared:desktopTest
 ```
 
-About 380 tests (`commonTest` plus, in `desktopTest`, the ones that need the JVM or a headless Compose scene), running on the JVM without phone or device:
+The tests of `:shared` (`commonTest` plus, in `desktopTest`, the ones that need the JVM or a headless Compose scene) and of the desktop app
+(`:desktopApp:jvmTest`) run on the JVM without phone or device. The Bluetooth helper has its own
+[C# tests](../desktopApp/ble-helper/README.md#commands).
 
 | Test class | Checks |
 |------------|--------|
@@ -449,6 +494,7 @@ About 380 tests (`commonTest` plus, in `desktopTest`, the ones that need the JVM
 | `TutorialLeavesDeviceTest` | the guided tour goes on with its demo device while a real one is active: it ends like the user's "disconnect" (same bytes, also with refused, lost and dropped switch-offs), and it is not left when its heater or pump would stay on |
 | `RingStartTest` | (`desktopTest`, headless Compose) double taps on the workflow button in the dial's gap and in the remote control, "cancel" works at once, a drag does not cross over to another device |
 | `SequencerGestureTest` | (`desktopTest`, headless Compose) the lane editor follows a changed target device and window width |
+| `PackageBordersTest` | (`desktopTest`) which package of `shared` may use which other one, against the table "Package borders" in [architecture.md](architecture.md); a new package or direction needs an entry in both |
 | `FileTextStoreTest` | (`desktopTest`) file store: write via a temporary file, overwrite, delete, folders are not files, a locked file is an error and not a missing file |
 | `LoadGuardTest` | changes made before a repository has loaded are applied to the loaded data, an unreadable file is never written, unknown settings delete no curves |
 | `SaveQueueTest` | a failed save is repeated, told once and never replaces a newer one; order of the writes, cancelling is no failure |
@@ -502,19 +548,25 @@ step. On Linux Skia needs `libGL.so.1` (package `libgl1`) even for offscreen ren
 
 ## CI
 
-GitHub Actions checks every push to `main`:
+GitHub Actions checks every push to `main`. All actions are pinned to a commit, the downloaded scanners (gitleaks, OSV-Scanner) to a version and checksum:
 
 | Workflow | Runs | What it does |
 |----------|------|--------------|
-| [`ci.yml`](../.github/workflows/ci.yml) | push to `main`, pull requests, not for changes only in `docs/**`, `*.md` or `fastlane/**`; every Monday also without a change | The same tasks as the night-run check: `detektAll :shared:desktopTest :androidApp:assembleDebug :androidApp:lintDebug :androidApp:checkReleasePermissions :desktopApp:jvmTest` on JDK 17 (Temurin), with the Gradle cache of `setup-java` and a check of `gradle-wrapper.jar` against the official checksum. Not `gradle/actions/setup-gradle`: since v6 its caching is proprietary. Installs Android platform 37 via `sdkmanager` if the runner lacks it. A failed Monday run opens the issue "Weekly build failed". |
+| [`ci.yml`](../.github/workflows/ci.yml) | push to `main`, pull requests, not for changes only in `docs/**` (except `architecture.md`, a test reads it), `*.md` or `fastlane/**`; every Monday also without a change | Job `build`: the same tasks as the night-run check: `detektAll :shared:desktopTest :androidApp:assembleDebug :androidApp:lintDebug :androidApp:checkReleasePermissions :desktopApp:jvmTest` on JDK 17 (Temurin), with the Gradle cache of `setup-java` and a check of `gradle-wrapper.jar` against the official checksum. Not `gradle/actions/setup-gradle`: since v6 its caching is proprietary. Installs Android platform 37 via `sdkmanager` if the runner lacks it. Job `release-build`: `:androidApp:assembleRelease` with R8, unsigned. |
+| [`dependencies.yml`](../.github/workflows/dependencies.yml) | push to `main` and pull requests that change a build script, `gradle/**` or the scan; every Monday | [Vulnerability scan](#dependencies-with-known-vulnerabilities) of the Gradle dependencies. The findings in `build` are in the summary of the run. A new advisory shows on Monday and does not turn unrelated pull requests red. |
+| [`ble-helper.yml`](../.github/workflows/ble-helper.yml) | push to `main` and pull requests that change `desktopApp/ble-helper/**`; every Monday | On Windows: `dotnet restore` (a NuGet package with a known vulnerability fails), `dotnet test`, `dotnet format --verify-no-changes`. |
 | [`secrets.yml`](../.github/workflows/secrets.yml) | every push and pull request, no path filter | gitleaks (fixed version, sha256-checked) over the whole git history; a finding turns the run red. Rotate a leaked credential, deleting it is not enough. |
+
+A failed Monday run opens the issue "Weekly run failed: <workflow>" or comments on the open one
+([`report-weekly-failure.yml`](../.github/workflows/report-weekly-failure.yml)). A new workflow with a schedule has to call it too.
 
 A newer push to the same branch cancels the running build. When `ci.yml` fails, the test reports (`shared/build/reports/tests/`, JUnit XML)
 and the lint report (`lint-results-debug.*`) are attached to the run as the artifact **reports**
 (run page, "Artifacts", kept 14 days).
 
 There is no Dependabot configuration: the repository on GitHub is a mirror, and every sync removes branches that exist only
-there, together with their pull requests. Dependabot alerts still work. Updates come with the maintenance round, once a quarter.
+there, together with their pull requests. Dependabot alerts only cover NuGet and the actions: GitHub's dependency graph
+reads no Gradle files, "0 alerts" says nothing about Kotlin or Compose. For those there is `dependencies.yml`. Updates come with the maintenance round, once a quarter.
 
 ## Baseline profile
 

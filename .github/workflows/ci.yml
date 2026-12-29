@@ -1,9 +1,11 @@
 # Continuous integration (inbox issue 68): the same Gradle tasks as the night-run check
-# (.nachtlauf-pruefung): detekt, JVM unit tests, debug APK and Android lint.
+# (.nachtlauf-pruefung): detekt, JVM unit tests, debug APK and Android lint. Beside it, as a job of its own, the
+# release APK with R8 (inbox/vapo-app#174).
 #
 # Runs on pushes to main and on pull requests. Documentation-only changes are skipped and a newer push
 # cancels the running build, because nobody needs the result of an outdated state.
-# The secret scan lives in secrets.yml and runs without path filters.
+# The secret scan lives in secrets.yml and runs without path filters, the vulnerability scan in dependencies.yml, the
+# C# tests of the Bluetooth helper in ble-helper.yml.
 #
 # The weekly run builds without a change of the code, so a build that rots from outside (runner image, a download,
 # JDK or Android SDK) shows within days and not at the next release (inbox/vapo-app#112).
@@ -13,15 +15,15 @@ name: CI
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "docs/**"
-      - "**/*.md"
-      - "fastlane/**"
+    # The order counts, the last match wins. PackageBordersTest reads docs/architecture.md.
+    paths: &paths
+      - "**"
+      - "!docs/**"
+      - "!**/*.md"
+      - "!fastlane/**"
+      - "docs/architecture.md"
   pull_request:
-    paths-ignore:
-      - "docs/**"
-      - "**/*.md"
-      - "fastlane/**"
+    paths: *paths
   schedule:
     - cron: "43 4 * * 1"
   workflow_dispatch:
@@ -37,44 +39,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    env:
-      # Must match compileSdk in androidApp/ and shared/build.gradle.kts.
-      ANDROID_PLATFORM: platforms;android-37.0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      # The project targets JVM 17 (jvmTarget in the build scripts). "cache: gradle" keeps ~/.gradle
-      # (caches + wrapper) keyed by the hash of the build files. gradle/actions/setup-gradle is not used on
-      # purpose: since v6 its caching is a proprietary component under Gradle's own terms (inbox issue 68).
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - uses: ./.github/actions/android-build-setup
         with:
-          distribution: temurin
-          java-version: "17"
-          cache: gradle
-
-      # What setup-gradle did besides caching: make sure gradle-wrapper.jar is the official one for the
-      # Gradle version in gradle-wrapper.properties, so a tampered jar never runs.
-      - name: Validate Gradle wrapper
-        run: |
-          set -euo pipefail
-          version=$(sed -n 's/^distributionUrl=.*gradle-\([0-9.]*\)-.*\.zip$/\1/p' gradle/wrapper/gradle-wrapper.properties)
-          expected=$(curl -fsSL "https://services.gradle.org/distributions/gradle-${version}-wrapper.jar.sha256")
-          echo "${expected}  gradle/wrapper/gradle-wrapper.jar" | sha256sum --check --strict
-
-      # The preinstalled runner SDK may not carry the newest platform yet: install it only when missing.
-      - name: Ensure Android platform for compileSdk
-        run: |
-          set -euo pipefail
-          sdk="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-          dir="$sdk/${ANDROID_PLATFORM//;//}"
-          if [ -d "$dir" ]; then
-            echo "Found $ANDROID_PLATFORM in $sdk"
-          else
-            echo "Installing $ANDROID_PLATFORM"
-            yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk" "$ANDROID_PLATFORM" > /dev/null
-          fi
+          cache-read-only: "false"
 
       # Skia loads libGL.so.1 even for raster rendering: needed by the gesture tests in desktopTest and by
       # the UI smoke test.
@@ -108,30 +80,26 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
-  # Nobody looks at a scheduled run by themselves, so a failed one becomes an issue.
-  report-weekly-failure:
-    needs: build
-    if: failure() && github.event_name == 'schedule'
+  # The debug build never runs R8, so a class that R8 cannot find or a broken keep rule would only show at the release.
+  # Beside the job above, which already takes 33 of its 45 minutes. Without a key the APK is unsigned.
+  release-build:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/android-build-setup
+        with:
+          cache-read-only: "true"
+
+      - name: Release APK with R8
+        run: sh ./gradlew --console=plain :androidApp:assembleRelease
+
+  report-weekly-failure:
+    needs: [build, release-build]
+    if: failure() && github.event_name == 'schedule'
     permissions:
       issues: write
-    steps:
-      - name: Open or update the weekly build issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          title="Weekly build failed"
-          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
-            --jq "map(select(.title == \"$title\")) | .[0].number // empty")
-          if [ -n "$number" ]; then
-            gh issue comment "$number" --body "Failed again: $RUN_URL"
-          else
-            gh issue create --title "$title" --body "The scheduled weekly build failed without a code change: $RUN_URL
-
-          Something outside the repository changed (runner image, a download, JDK or Android SDK). Close this issue once the
-          next run is green."
-          fi
+    uses: ./.github/workflows/report-weekly-failure.yml

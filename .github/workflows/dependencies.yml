@@ -1,0 +1,76 @@
+# Known vulnerabilities in the Gradle dependencies, transitive ones included (inbox/vapo-app#174). GitHub's dependency graph
+# reads no Gradle files, so its alerts say nothing about them.
+#
+# Runs when the dependencies or the scan change, and every Monday. A new advisory appears without a change here, so it
+# turns the weekly run red and not the pull request of somebody who changed something else.
+#
+# Fails on a finding in what is shipped (Android app and desktop app). The packages of the build and the tests are listed in the
+# summary of the run, see tools/scan-dependencies.sh. The NuGet packages of the Bluetooth helper: ble-helper.yml.
+
+name: Dependencies
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - "**/*.gradle.kts"
+      - "gradle/**"
+      - "gradle.properties"
+      - "tools/scan-dependencies.sh"
+      - ".github/actions/**"
+      - ".github/workflows/dependencies.yml"
+  pull_request:
+    paths: *paths
+  schedule:
+    - cron: "13 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependencies-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Bump both together: the sha256 of osv-scanner_linux_amd64 from the release's
+      # osv-scanner_SHA256SUMS, written here so a changed release asset fails the check.
+      OSV_SCANNER_VERSION: 2.8.1
+      OSV_SCANNER_SHA256: 57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/android-build-setup
+        with:
+          cache-read-only: "true"
+
+      - name: Install OSV-Scanner (fixed version, checksum verified)
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/osv-scanner"
+          mkdir -p "$dir"
+          cd "$dir"
+          curl --silent --show-error --fail --location --output osv-scanner \
+            "https://github.com/google/osv-scanner/releases/download/v$OSV_SCANNER_VERSION/osv-scanner_linux_amd64"
+          echo "$OSV_SCANNER_SHA256  osv-scanner" | sha256sum --check --strict
+          chmod +x osv-scanner
+          echo "$dir" >> "$GITHUB_PATH"
+
+      - name: List the resolved dependencies
+        run: sh ./gradlew --console=plain dependencyLists
+
+      - name: Look them up in the OSV database
+        run: sh tools/scan-dependencies.sh
+
+  report-weekly-failure:
+    needs: scan
+    if: failure() && github.event_name == 'schedule'
+    permissions:
+      issues: write
+    uses: ./.github/workflows/report-weekly-failure.yml
