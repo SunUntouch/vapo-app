@@ -9,6 +9,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
@@ -138,12 +139,10 @@ class FrozenFormatTest {
     @Test
     fun historyWithCurves() = runTest {
         val (device, files) = deviceWith("data")
-        // The session that 1.0.0 could not read is there now, which also stores the document again; without the old file only
-        // what is written now is compared
-        files.files.remove("sessions.json")
-        testScheduler.runCurrent()
-        assertEquals("s-unread", device.sessions.summaries.value.last().id)
+        // The session that 1.0.0 could not read is there now, which also stores the document again
+        device.sessions.summaries.first { it.last().id == "s-unread" }
         device.flush()
+        assertNotEquals(text("data/sessions.json"), files.files.getValue("sessions.json"), "not the old file compared with itself")
         assertKept("data/sessions.json", files.files.getValue("sessions.json"), except = setOf("unread[0]"))
         assertReadCompletely("sessions.json", files)
         assertEach(Release100.summaries + Release100.unreadCurve.summary(), device.sessions.summaries.value)
